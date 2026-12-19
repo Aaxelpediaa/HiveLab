@@ -942,6 +942,10 @@ for(let [name,key,lo=2,hi=3,unit='x'] of [
 for(let [n,f,s] of [
  ['Honey Jar','Sunflower Field','+5% Honey Per Pollen'],['Stuffed Heart','Strawberry Field','+10% Bee Gather Pollen'],['Royal Jelly','Clover Field','+20% Bomb Pollen'],['Boxing Glove','Bamboo Field','+5% Bee Attack'],['Conical Flask','Pineapple Patch','+25% Convert Rate At Hive'],['Cast Iron Skillet','Pumpkin Patch','+3% Colorless Bee Pollen'],['Potpourri','Dandelion Field','+5% Nectar'],['Candy Cane Reindeer','Mountain Top Field','+20% Tool Pollen'],['Memory Match Champion','Stump Field','+5% Bee Ability Pollen'],['Digital Pet','Spider Field','+10% Event Bee Pollen|+5% Duped Ability Pollen'],['Electric Candle','Mushroom Field','+25% Rose Field Capacity|+15% Flame Pollen'],['Snowman','Blue Flower Field','+25% Pine Tree Forest Capacity|+15% Bubble Pollen'],['Partridge in a Stick Bug','Cactus Field','+25% Pepper Patch Capacity|+5% Gifted Bee Pollen'],['Bag of Honey','','+10% Epic Bee Pollen|+10% Honey From Tokens|+1% Honey Per Goo'],['Gummy Globe','Coconut Field','+10% Goo|+1% Super-Crit Chance']
 ])def(ornaments,n+' ornament',1,60,(['Gummy Globe','Digital Pet'].includes(n)?'+10% Capacity|':'+25% Convert Rate|')+(f?'+25% '+f+' Capacity|':'')+s);
+// BBM's ornament has its own bonuses, with no generic convert or field bonus.
+// https://beeswarmsimulatorwiki.com/wiki/present/2024-winter/
+def(ornaments,'Bread Climp ornament',1,60,'+10% Capacity|+10% Bubble Pollen|+10% Instant Bee Gather Conversion|x5 Bumble Bee Pollen|+5% Super-Crit Power');
+buffs['Bread Climp ornament'].note='Bubble Bee Man (BBM) · Winter 2024 bonuses. ';
 def(passives,'Coconut Combo',100,1,x=>[pc('Unique Instant Conversion',25+50*(x-1)/99),mult('Pollen',.2+.8*(x-1)/99),...['Red Pollen','Blue Pollen','White Pollen','Bee Attack','Honey From Tokens'].map(n=>pc(n,1+49*(x-1)/99))]);
 def(passives,'Gummy Bear Morph',1,1,'+24 Player Movespeed|+60 Jump Power|+75% Goo|+200% Goo Conversion|+200% Gummy Bee Movespeed|+1000% Gummy Bee Gather Amount|+300 Gummy Bee Attack');
 def(passives,'Coconut Haste Surge',1,1,'x1.5 Bee Movespeed|+10 Player Movespeed');
@@ -4793,12 +4797,12 @@ function buffList(){
   }else for(let k of buffGroups[g]){
    let spec=buffs[k],v=h.buffs[k],max=limits(k,h.combo?result.m.active:[]),fixed=g===life;
    let stats=spec.fn(v?Math.min(max,v.x):1,h.field).join(' · ');
-   if(view==='Active'&&!v||!(k+' '+g+' '+stats).toLowerCase().includes(q))continue;
-   let hint=k==='Coconut Combo'?'Set boost strength from 1 to 100%. ':k==='Bubble Bloat'?'Use the multiplier shown in game. ':k==='Puffshroom Blessing'?'Enter the displayed bonus in %. ':k.endsWith(' Drives')?'Requires Digital Bee. ':'';
+   if(view==='Active'&&!v||!(k+' '+g+' '+(spec.note||'')+stats).toLowerCase().includes(q))continue;
+   let hint=k==='Coconut Combo'?'Set boost strength from 1 to 100%. ':k==='Bubble Bloat'?'Use the multiplier shown in game. ':k==='Puffshroom Blessing'?'Enter the displayed bonus in %. ':k.endsWith(' Drives')?'Requires Digital Bee. ':spec.note||'';
    if(k==='Field Boost'&&h.boostPlan&&h.field!=='Ant Field')hint=(h.boostPlan.mode==='active'?'Glitter Extend uses up to 15 minutes at full uptime. ':'Your Simulator boost plan replaces this buff. ')+hint;
    body+=`<div class="well buffline ${v?'filled':''}">${row(title(k,esc(hint+stats)),toggle('buff:'+k,!!v,k))}${v?'<div class="wrap">'+(max>1?lab((k==='Coconut Combo'?'Strength %':k==='Bubble Bloat'?'Multiplier':k==='Puffshroom Blessing'?'Bonus %':'Stacks')+' · Max '+max,number('bf:'+k+':x',v.x,k==='Bubble Bloat'?1:spec.step,max,spec.step,k+' stacks')):'')+(fixed?'':lab('Minutes',number('bf:'+k+':t',v.t,1,60,1,k+' minutes'))+lab('Uptime %',number('bf:'+k+':up',v.up,1,100,1,k+' uptime')) )+'</div>':''}</div>`
   }
-  if(body)out+='<h3>'+g+'</h3>'+(g===bloom?'<p class="note">Petals last 10 seconds per stack. Set average uptime within each minute. Boosts interpolate between the minimum and maximum.</p>':g===ornaments?'<p class="note">Optional seasonal bonuses from Beesmas 2025. These stay off in all presets.</p>':'')+body
+  if(body)out+='<h3>'+g+'</h3>'+(g===bloom?'<p class="note">Petals last 10 seconds per stack. Set average uptime within each minute. Boosts interpolate between the minimum and maximum.</p>':g===ornaments?'<p class="note">Ornaments start off in every preset. Bread Climp uses the <a href="https://beeswarmsimulatorwiki.com/wiki/present/2024-winter/" target="_blank" rel="noopener noreferrer">Winter 2024 bonuses</a>.</p>':'')+body
  }
  return out||emptyMsg('No matching buffs.')
 }
