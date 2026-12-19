@@ -210,6 +210,14 @@ button[data-a="mc"],button[data-a="reroll"]{flex-shrink:0;padding-inline:14px}
 #modal .waxlist .waxline input[type="number"]{min-width:0;width:100%;max-width:100%;padding-inline:4px}
 .waxline>span:nth-child(2),.waxline>span:nth-child(3){font-variant-numeric:tabular-nums}
 @media(max-width:390px){.waxline{grid-template-columns:1.35fr 1fr 1fr 57px}}
+.comboFilters{display:flex;gap:8px;align-items:center;max-width:100%}
+.comboFilters select{width:auto;max-width:100%}
+.comboFilters .search{flex:1 1 210px;min-width:0}
+.comboKey{line-height:1.6}
+.comboKey b{color:#432f1c}
+.comboEffect{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.combocard .comboStats{font-weight:800;margin:6px 0}
+@media(max-width:620px){.comboFilters{width:100%}.comboFilters .search{flex-basis:100%}.comboFilters select{width:100%}}
 
 
 .center .tools{container-type:inline-size;padding:7px 8px 9px;min-height:66px}
@@ -767,6 +775,166 @@ const timings={"Bomb": [8.0, 4.0, 0.25, 4.0, 0, 0], "Boost": [4.5, 4.5, 0.3333, 
 
 const waxData={"Bubble Light":[["bee","Convert Amount","+",30.0,170.0,false],["bee","Movespeed","+",3.0,10.0,false],["bee","Bubble Pollen","%",15.0,60.0,false],["bee","Mark Duration","%",5.0,25.0,false],["hive","Bubble Pollen","%",0.0,11.0,false],["hive","Bee Movespeed","%",0.0,1.0,false]],"Thumbtack":[["bee","Gather Amount","+",1.0,33.0,false],["bee","Critical Power","%",5.0,40.0,false],["bee","Attack","%",2.0,35.0,false],["bee","Attack","+",0.0,2.0,false],["hive","Red Bee Attack","%",0.0,6.0,false],["hive","Bee Attack","%",0.0,3.0,true]],"Warm Scarf":[["bee","Convert Amount","%",25.0,75.0,false],["bee","Energy","%",25.0,75.0,false],["hive","Red Field Capacity","%",1.0,13.0,false],["hive","White Field Capacity","%",1.0,13.0,false],["hive","Capacity","%",0.0,10.0,false]],"Toy Drum":[["bee","Gather Amount","+",10.0,60.0,false],["bee","Attack","%",1.0,25.0,false],["bee","Energy","%",-20.0,-10.0,false],["bee","Critical Chance","%",0.0,1.0,false],["ability","Haste","",0,1,false],["hive","Bee Ability Pollen","%",0.0,10.0,false]],"Smiley Sticker":[["bee","Energy","%",15.0,85.0,false],["bee","Bomb Pollen","%",10.0,60.0,false],["bee","Mark Duration","%",5.0,30.0,false],["ability","Blue Bomb","",0,1,true],["ability","Honey Mark","",0,1,true],["hive","Mark Duration","%",0.0,2.0,false],["hive","Max Bee Energy","%",0.0,3.0,false]],"Bang Snap":[["bee","Bomb Pollen","%",10.0,95.0,false],["bee","Critical Chance","%",1.0,23.0,false],["ability","Buzz Bomb","",0,1,false],["ability","Red Bomb","",0,1,false],["ability","Blue Bomb","",0,1,false],["ability","Buzz Bomb+","",0,1,true],["ability","Red Bomb+","",0,1,true],["ability","Blue Bomb+","",0,1,true],["hive","Bomb Pollen","%",0.0,10.0,false],["hive","Instant Bomb Conversion","%",0.0,1.0,true],["hive","Instant Buzz Bomb Conversion","%",0.0,1.0,true],["hive","Instant Blue Bomb Conversion","%",0.0,1.0,true],["hive","Instant Red Bomb Conversion","%",0.0,1.0,true]],"Sweatband":[["bee","Energy","%",15.0,80.0,false],["bee","Red Gather Amount","%",0.0,60.0,false],["bee","White Gather Amount","%",0.0,60.0,false],["bee","Blue Gather Amount","%",0.0,60.0,false],["hive","Red Pollen","%",0.0,2.0,false],["hive","White Pollen","%",0.0,2.0,false],["hive","Blue Pollen","%",0.0,2.0,false],["hive","Max Bee Energy","%",0.0,5.0,false],["hive","Pollen","%",0.0,1.0,true]],"Pinecone":[["bee","Convert Amount","%",20.0,70.0,false],["bee","Ability Rate","%",0.0,2.0,false],["hive","Pine Tree Forest Capacity","%",8.0,25.0,false],["hive","Pine Tree Forest Pollen","%",5.0,20.0,false]],"Bottle Cap":[["bee","Convert Amount","+",10.0,95.0,false],["bee","Critical Chance","%",1.0,12.0,false],["bee","Critical Power","%",0.0,60.0,false],["ability","Buzz Bomb","",0,1,true],["hive","Critical Power","%",0.0,15.0,false]],"Paper Angel":[["bee","White Gather Amount","%",10.0,60.0,false],["bee","Ability Pollen","%",1.0,23.0,false],["ability","Token Link","",0,1,false],["hive","Ability Token Lifespan","%",0.0,5.0,false],["hive","Bee Ability Pollen","%",0.0,3.0,false]],"Poinsettia":[["bee","Red Gather Amount","%",10.0,60.0,false],["bee","Gather Pollination Chance","%",10.0,40.0,false],["hive","Bee Gather Pollen","%",0.0,31.0,false],["hive","Red Pollen","%",0.0,25.0,false]],"Beret":[["bee","Convert Amount","+",10.0,60.0,false],["bee","Convert Amount","%",5.0,50.0,false],["bee","Ability Pollen","%",0.0,5.0,false],["ability","Blue Boost","",0,1,true],["hive","Capacity","+",10000.0,35000.0,false],["hive","Blue Field Capacity","%",0.0,5.0,false],["hive","Capacity","%",0.0,5.0,true]],"Camo Bandana":[["bee","Gather Amount","%",10.0,95.0,false],["bee","Buzz Bomb Pollen","%",15.0,105.0,false],["bee","Attack","+",0.0,1.0,false],["bee","Critical Power","%",0.0,80.0,false],["bee","Super-Crit Power","%",0.0,300.0,true],["hive","Buzz Bomb Pollen","%",2.0,15.0,false],["hive","Pumpkin Patch Capacity","%",0.0,13.0,false],["hive","Coconut Field Capacity","%",0.0,13.0,false],["hive","Super-Crit Power","%",0.0,5.0,true]],"Bead Lizard":[["bee","Convert Amount","%",20.0,110.0,false],["bee","Gathering Flames Chance","%",8.0,52.0,false],["bee","Gathering Bubbles Chance","%",8.0,52.0,false],["ability","Token Link","",0,1,true],["hive","Bubble Pollen","%",0.0,10.0,false],["hive","Flame Pollen","%",0.0,10.0,false],["hive","Bee Ability Pollen","%",0.0,5.0,true]],"Festive Wreath":[["bee","Gather Amount","+",5.0,55.0,false],["bee","Convert Amount","+",15.0,110.0,false],["bee","Red Bomb Pollen","%",20.0,40.0,false],["bee","Mark Duration","%",2.0,13.0,false],["bee","Ability Rate","%",0.0,1.0,false],["ability","Festive Mark","",0,1,false],["hive","Capacity","+",10000.0,115000.0,false],["hive","Ticket Chance","%",0.0,5.0,false],["hive","Red Bee Convert Rate","%",0.0,10.0,true],["hive","Honey At Hive","%",0.0,10.0,true]],"Pink Shades":[["bee","Ability Pollen","%",15.0,65.0,false],["bee","Critical Power","%",25.0,50.0,false],["bee","Critical Chance","%",20.0,68.0,false],["bee","Super-Crit Chance","%",0.0,55.0,false],["ability","Focus","",0,1,true],["hive","Super-Crit Power","%",0.0,30.0,false],["hive","Super-Crit Chance","%",0.0,1.0,true]],"Rose Headband":[["bee","Attack","+",2.0,7.0,false],["bee","Convert Amount","%",40.0,140.0,false],["bee","Gather Pollination Chance","%",10.0,20.0,false],["bee","Ability Rate","%",1.0,2.0,false],["bee","Critical Chance","%",0.0,20.0,false],["hive","Capacity","+",20000.0,55000.0,false],["hive","Rose Field Pollen","%",14.0,40.0,false],["hive","Red Field Capacity","%",6.0,20.0,false],["hive","Instant Conversion","%",0.0,6.0,true],["hive","Bee Attack","%",0.0,9.0,true]],"Beesmas Tree Hat":[["bee","Convert Amount","%",10.0,60.0,false],["bee","Critical Chance","%",2.0,10.0,false],["bee","Ability Pollen","%",2.0,10.0,false],["bee","Ability Rate","%",0.0,2.0,false],["hive","Capacity","+",10000.0,35000.0,false],["hive","Convert Rate At Hive","%",3.0,15.0,false]],"Snow Tiara":[["bee","Convert Amount","%",10.0,65.0,false],["bee","Convert At Hive","%",10.0,65.0,false],["bee","Blue Gather Amount","%",10.0,65.0,false],["bee","White Gather Amount","%",10.0,65.0,false],["bee","Critical Chance","%",1.0,1.0,false],["hive","Blue Field Capacity","%",2.0,15.0,false],["hive","White Field Capacity","%",2.0,15.0,false],["hive","Honey From Tokens","%",2.0,5.0,false]],"Beesmas Top":[["bee","Critical Chance","%",5.0,20.0,false],["bee","Ability Rate","%",5.0,20.0,false],["bee","Energy","%",-25.0,135.0,false],["bee","Attack","+",0.0,1.0,false],["hive","Critical Power","%",2.0,15.0,false]],"Thimble":[["bee","Convert Amount","+",20.0,80.0,false],["bee","Convert Amount","%",1.0,10.0,false],["hive","Convert Rate","%",0.0,10.0,false],["hive","Convert Rate","x",1.0,1.01,true]],"Charm Bracelet":[["bee","Convert Amount","%",15.0,20.0,false],["bee","Critical Chance","%",10.0,15.0,false],["bee","Mark Duration","%",4.0,8.0,false],["bee","Ability Rate","%",3.0,6.0,false],["ability","Melody","",0,1,true],["hive","Loot Luck","%",1.0,1.0,false],["hive","Honey At Hive","%",0.0,1.0,false],["hive","Honey From Tokens","%",0.0,1.0,false],["hive","Convert Rate At Hive","%",0.0,1.0,false],["hive","Mushroom Field Pollen","%",0.0,41.0,false],["hive","Blue Flower Field Pollen","%",0.0,41.0,false],["hive","Sunflower Field Pollen","%",0.0,41.0,false],["hive","Dandelion Field Pollen","%",0.0,41.0,false]],"Paperclip":[["bee","Ability Rate","%",1.0,6.0,false],["bee","Ability Pollen","%",5.0,55.0,false],["bee","Convert At Hive","%",0.0,60.0,false],["ability","Token Link","",0,1,true],["hive","Ability Token Lifespan","%",1.0,9.0,false],["hive","Bee Ability Pollen","%",0.0,3.0,false]],"Demon Talisman":[["bee","Attack","%",50.0,95.0,false],["bee","Gather Amount","%",50.0,160.0,false],["bee","Ability Pollen","%",50.0,160.0,false],["bee","Gathering Flames Chance","%",0.0,21.0,false],["bee","Super-Crit Chance","%",0.0,30.0,false],["bee","Movespeed","%",-40.0,-30.0,false],["bee","Energy","%",-80.0,-70.0,false],["ability","Inferno","",0,1,true],["hive","Red Bomb Pollen","%",7.0,35.0,false],["hive","Flame Pollen","%",7.0,35.0,false],["hive","Instant Red Bomb Conversion","%",6.0,14.0,false],["hive","Instant Flame Conversion","%",6.0,14.0,false],["hive","Instant Demon Bee Conversion","%",10.0,10.0,false],["hive","Max Bee Energy","%",-25.0,-20.0,false],["hive","Player Movespeed","+",-5.0,-5.0,false],["hive","Blue Pollen","x",0.5,0.5,false],["hive","Super-Crit Power","%",0.0,10.0,true]],"Elf Cap":[["bee","Convert Amount","+",25.0,110.0,false],["bee","Convert At Hive","%",10.0,60.0,false],["hive","Convert Rate At Hive","%",1.0,13.0,false],["hive","Honey At Hive","%",0.0,20.0,false]],"Lump Of Coal":[["bee","Energy","%",-80.0,-70.0,false],["bee","Movespeed","%",-50.0,-40.0,false],["bee","Bomb Pollen","%",0.0,40.0,false],["hive","Pollen","%",0.0,1.0,false],["hive","White Pollen","%",0.0,2.0,false],["hive","Red Pollen","%",0.0,2.0,false],["hive","Blue Pollen","%",0.0,2.0,false],["hive","Bomb Pollen","%",1.0,13.0,false],["hive","Buzz Bomb Pollen","%",0.0,13.0,false],["hive","Red Bomb Pollen","%",0.0,13.0,false],["hive","Blue Bomb Pollen","%",0.0,13.0,false]],"Single Mitten":[["bee","Gather Amount","+",5.0,50.0,false],["bee","Bomb Pollen","%",10.0,75.0,false],["hive","Capacity","+",7500.0,15000.0,false],["hive","Red Pollen","%",0.0,9.0,false]],"Bandage":[["bee","Gather Amount","+",3.0,16.0,false],["bee","Energy","%",5.0,20.0,false],["bee","Attack","%",1.0,3.0,false],["bee","Attack","+",0.0,1.0,true],["hive","Bee Attack","x",1.0,1.01,true]],"Autumn Sunhat":[["bee","Convert Amount","+",60.0,200.0,false],["bee","Convert Amount","%",15.0,20.0,false],["bee","White Gather Amount","%",40.0,60.0,false],["bee","Ability Rate","%",0.0,25.0,false],["hive","Capacity","+",40000.0,100000.0,false],["hive","Sunflower Field Pollen","%",18.0,44.0,false],["hive","Pumpkin Patch Pollen","%",18.0,44.0,false],["hive","White Field Capacity","%",6.0,22.0,false],["hive","White Pollen","%",0.0,30.0,true]],"Peppermint Antennas":[["bee","Convert Amount","%",2.0,44.0,false],["bee","Gather Amount","%",2.0,44.0,false],["bee","Movespeed","%",1.0,1.0,false],["bee","Ability Pollen","%",0.0,6.0,false],["bee","Ability Rate","%",0.0,6.0,false],["hive","Bee Ability Rate","%",0.0,1.0,false]],"Snowglobe":[["bee","Bomb Pollen","%",30.0,90.0,false],["bee","Ability Rate","%",0.0,1.0,false],["ability","Snowglobe Shake","",0,1,false],["hive","Bomb Pollen","%",0.0,5.0,false]],"Pink Eraser":[["bee","Convert Amount","+",20.0,100.0,false],["bee","Instant Conversion","%",15.0,30.0,false],["bee","Mark Duration","%",-90.0,-90.0,false],["hive","Instant Red Bomb Conversion","%",7.0,15.0,false],["hive","Instant Bee Gather Conversion","%",3.0,8.0,false],["hive","Honey From Instant Conversion","%",0.0,4.0,true],["hive","Unique Instant Conversion","%",0.0,5.0,true]],"Kazoo":[["bee","Convert Amount","%",20.0,90.0,false],["bee","Critical Power","%",20.0,90.0,false],["bee","Energy","%",-55.0,-45.0,false],["ability","Melody","",0,1,false],["hive","Critical Power","%",0.0,10.0,false],["hive","Super-Crit Power","%",0.0,5.0,true]],"Camphor Lip Balm":[["bee","Gather Amount","+",20.0,75.0,false],["bee","Critical Power","%",50.0,145.0,false],["hive","Pepper Patch Pollen","x",1.03,1.08,false],["hive","Bubble Pollen","%",10.0,25.0,false],["hive","Gold Bubble Pollen","%",0.0,12.0,true],["hive","Honey From Instant Conversion","%",0.0,1.0,true]],"Lei":[["bee","Gather Amount","+",10.0,60.0,false],["bee","Gather Amount","%",10.0,60.0,false],["bee","Gather Pollination Chance","%",20.0,50.0,false],["bee","Ability Rate","%",0.0,1.0,false],["ability","Red Boost","",0,1,true],["ability","Blue Boost","",0,1,true],["hive","Sunflower Field Pollen","%",0.0,25.0,false],["hive","Blue Flower Field Pollen","%",0.0,25.0,false],["hive","Rose Field Pollen","%",0.0,25.0,false],["hive","Coconut Field Pollen","%",0.0,25.0,false]],"Whistle":[["bee","Movespeed","%",5.0,40.0,false],["bee","Critical Power","%",15.0,85.0,false],["bee","Energy","%",-55.0,-45.0,false],["ability","Haste","",0,1,false],["ability","Melody","",0,1,true],["hive","Player Movespeed","x",1.0,1.01,false],["hive","Bee Movespeed","%",0.0,1.0,true],["hive","Super-Crit Power","%",0.0,20.0,true]],"Reindeer Antlers":[["bee","Convert Amount","%",10.0,95.0,false],["bee","Ability Pollen","%",10.0,95.0,false],["ability","Focus","",0,1,false],["ability","Reindeer Fetch","",0,1,false],["ability","Baby Love","",0,1,true],["hive","Capacity","%",0.0,20.0,false],["hive","Bond From Treats","%",0.0,3.0,false]],"Candy Ring":[["bee","Energy","+",60.0,240.0,false],["bee","Convert Amount","%",20.0,30.0,false],["bee","Ability Rate","%",1.0,5.0,true],["hive","Honey At Hive","%",2.0,25.0,false],["hive","Honey Per Goo","%",1.0,7.0,false],["hive","Honey From Tokens","x",1.0,1.01,true]],"Electric Candle":[["bee","Red Gather Amount","%",5.0,50.0,false],["bee","Flame Pollen","%",5.0,50.0,false],["bee","Gathering Flames Chance","%",1.0,25.0,false],["bee","Energy","%",5.0,10.0,false],["hive","Flame Pollen","%",0.0,11.0,false]],"Icicles":[["bee","Attack","%",3.0,45.0,false],["bee","Blue Bomb Pollen","%",20.0,110.0,false],["hive","Cactus Field Pollen","%",5.0,20.0,false],["hive","Blue Bomb Pollen","%",3.0,15.0,false],["hive","Monster Respawn Time","%",-5.0,0.0,false]]};
 
+// Corrections to the Dec 18 Mixante snapshot, applied before the placement
+// index is built. The two screenshot diagrams continue the catalog color cycle.
+// Use provisional IDs for matching and overlap priority until published.
+C.push(
+ {id:503,n:'Lobflation',m:'',a:[['Buoyant',1,1,0],['Honey',1,2,0],['Buoyant',2,2,0]],s:['+25% Lob Size'],p:'',provisional:true},
+ {id:504,n:'Cool Catchers',m:'',a:[['Puppy',1,1,0],['Cool',2,1,0],['Frosty',2,2,0]],s:['+1 Lob Bounce','+10% Lob Size','-10% Lob Speed'],p:'',provisional:true}
+);
+const comboStats={
+ 302:['+1 Lob Bounce'],
+ 341:['x1.2 Tool Pollen'],
+ 343:['+1 Lob Bounce'],
+ 428:['+10% Pollen','+10% Capacity','+10% Convert Rate','+10% Red Pollen','+10% White Pollen','+10% Unique Instant Conversion'],
+ 432:['+20% Lob Pollen','+2 Lob Bounces'],
+ 433:['+20% Lob Pollen'],
+ 475:['x1.1 Capacity','x0.5 Haste Duration'],
+ 485:['+10% White Pollen','+10% Lob Pollen','+10% Triangulate Pollen'],
+ 494:['+20% Unique Instant Triangulate Conversion','+20% Unique Instant Bomb Conversion'],
+ 495:['+25% Lob Pollen']
+};
+const comboUpdates=new Set([302,341,343,387,390,420,428,432,433,441,475,485,494,495,503,504]);
+const whiteOutChance=.05;
+const petalChance=level=>.05+.70*(Math.min(20,Math.max(1,level))-1)/19;
+const bloomPetals=level=>Math.min(11,3+Math.floor(2*level/5));
+const bloomRate=cfg=>cfg.bloomPops>=0?cfg.bloomPops:(cfg.blooms||0)/bloomPetals(cfg.bloomLevel||1);
+// The trigger, the thing thrown and the effect on contact are distinct.
+// Group by delivery so the cards, simulation notes and search filters agree.
+const comboLobs={
+ 302:'Puppy Bee’s Fetch lobs a Buzz Bomb.',
+ 304:'Each Honey Mark lobs one Honey Gift on its first activation.',
+ 305:'Each Red Pulse or Blue Pulse lobs a Colorless Pulse.',
+ 307:'Blue Bomb has a 20% chance to lob another Blue Bomb.',
+ 308:'Red Bomb has a 20% chance to lob another Red Bomb.',
+ 312:'Tabby Love lobs two Inspire tokens. Catch each separately.',
+ 318:'Each bomb lobs a Glob.',
+ 321:'Fuzz Bombs lob an Inferno.',
+ 325:'Baby Love lobs a Buzz Bomb.',
+ 331:'Each flame struck by Tornado lobs a Red Bomb.',
+ 332:'Blue Boost has a 10% chance to lob a Buzz Bomb.',
+ 333:'When Scratch activates, every Lion Bee lobs a Buzz Bomb+.',
+ 334:'During Beesmas, Festive Gift lobs Snowflakes.',
+ 343:'Defeating an enemy in a field lobs a Red Bomb.',
+ 346:'When a Mythic Bee makes an ability token, it has a 5% chance to lob a copy.',
+ 347:'A bubble has a 10% chance to lob a Red Bomb.',
+ 349:'Focus has a 20% chance to lob Rage.',
+ 358:'Activating Bear Morph lobs Inspire.',
+ 359:'Buzz Bomb has a 20% chance to lob another Buzz Bomb.',
+ 360:'Blue Boost has a 20% chance to lob a Buzz Bomb.',
+ 363:'Each time a Ninja Bee gathers, it has a 50% chance to lob a Blue Bomb.',
+ 378:'Honey Gift has a 75% chance to lob another Honey Gift.',
+ 379:'Honey Gift lobs a Red Boost.',
+ 380:'Honey Gift lobs a Blue Bomb+.',
+ 381:'Honey Gift lobs a White Boost.',
+ 383:'Each Pollen Mark lobs one Buzz Bomb+ on its first activation.',
+ 385:'Melody has a 5% chance to lob Inferno.',
+ 393:'A bursting Bloom lobs a Red Boost.',
+ 394:'A bursting Bloom lobs a Blue Bomb+.',
+ 395:'A bursting Bloom lobs a Buzz Bomb+.',
+ 396:'A bee sipping from a planter has a 10% chance to lob Inspire.',
+ 400:'An Epic Bee has a 5% chance to lob Inspire each time it gathers.',
+ 401:'Puppy Bee’s Fetch lobs Focus.',
+ 410:'A frog lobs a Buzz Bomb+ when it licks a balloon.',
+ 411:'Activating Haste lobs a Buzz Bomb.',
+ 412:'Activating Focus lobs a Buzz Bomb.',
+ 413:'Brave Bee lobs a Buzz Bomb+ each time it gathers.',
+ 414:'A bubble has a 5% chance to lob a Buzz Bomb+.',
+ 419:'Honey Mark lobs a Blue Bomb+.',
+ 420:'Each Pollen Mark lobs one Honey Gift on its first activation. Staying in the mark or returning to it gives no extra gift.',
+ 421:'Each mark lobs one Buzz Bomb on its first activation.',
+ 424:'Token Link lobs a Buzz Bomb.',
+ 430:'Each Buzz Bomb collected by Triangulate lobs a Buzz Bomb+.',
+ 440:'Activating Puppy Love lobs Treats.',
+ 441:'A bursting Bloom has a 5–75% chance to lob a White Boost. Higher Bloom levels increase the chance.',
+ 442:'Tornado lobs Buzz Bomb+ abilities.',
+ 443:'Honey Gift lobs a Buzz Bomb+.',
+ 449:'Buzz Bomb has a 25–75% chance to lob a random Red or Blue Boost. Higher bee levels increase the chance.',
+ 450:'A Tidal Wave hitting a balloon lobs a Buzz Bomb+.',
+ 451:'Epic Bees lob their abilities in place of making normal ability tokens.',
+ 456:'A bursting Bloom lobs a Red Bomb.',
+ 457:'A bursting Bloom lobs a Blue Boost.',
+ 458:'A bursting Bloom lobs a Honey Gift.',
+ 459:'A bee sipping from a planter lobs one of its own abilities.',
+ 461:'Token Link lobs a Buzz Bomb.',
+ 464:'An attacking Lion Bee has a very small chance to lob a Stinger. Higher bee levels improve the chance.',
+ 466:'A golden bubble lobs a Honey Gift.',
+ 467:'Leaves lob Buzz Bombs.',
+ 468:'A balloon struck by a lob lobs a Blue Bomb.',
+ 471:'A frog lobs a Blue Bomb+ as it disappears.',
+ 476:'Basic Bee lobs Inspire each time it gathers.',
+ 477:'Each bomb lobs a smaller copy of itself.',
+ 479:'Catching a coconut lobs a Buzz Bomb+.',
+ 484:'Triangulate lobs a Buzz Bomb+.',
+ 489:'A mark hit by a Petal Shuriken, Gummyball or Tidal Wave lobs a Buzz Bomb.',
+ 494:'Catching a bomb lob has a 5% chance to lob White Boost. Catch that second lob to gain the boost.',
+ 497:'Each ability token has a 10% chance to lob a copy when it appears.',
+ 499:'A bubble popped by a Petal Shuriken or Tidal Wave lobs a Blue Bomb.'
+};
+const comboMixed={
+ 387:'Scratch pollinates flowers directly and lobs Inspire. Only a catch grants Inspire.',
+ 435:'Photon Bee gains Colorless Pulse. Colorless Pulse lobs one Red Pulse and one Blue Pulse.',
+ 444:'Inferno lobs Rage. Each active Rage stack grants +10% Flame Pollen.',
+ 453:'Haste spawns a bubble directly in the field and lobs a Buzz Bomb.',
+ 474:'Melody grants +10% Honey From Tokens while active and has a 25% chance to lob a Honey Gift.',
+ 487:'Popping a bubble over goo consumes the goo for extra pollen and nearby damage. The bubble also lobs a Buzz Bomb+.',
+ 495:'Token Link stops collecting tokens and lobs two Buzz Bomb+ abilities. Catch each separately.',
+ 502:'Triangulate consumes the flames and bubbles it encloses and lobs one Buzz Bomb+ for each.'
+};
+const comboDirect={
+ 301:'Each Haste stack grants +2% Bee Attack Speed.',
+ 322:'Beamstorm raises the flowers it hits to maximum pollination.',
+ 330:'Triangulate applies Impale to enemies inside the triangle.',
+ 388:'Melody grants +25% Capacity while active.',
+ 390:'While a Bear Morph is active, gain +25% Unique Instant Conversion and +25% Flame Pollen.',
+ 406:'Baby Love grants +25% Unique Instant Conversion while active.',
+ 408:'Each Blue Boost stack grants +5% Unique Instant Conversion.',
+ 425:'Each Rage stack grants +10% Critical Power.',
+ 426:'Each Rage stack grants +1% Super-Crit Chance.',
+ 427:'Each Bomb Combo stack grants +10% Flame Pollen.',
+ 448:'Each active color boost stack grants +1% Pollen.',
+ 475:'Each Haste stack grants +5% Pollen.',
+ 488:'Triangulate consumes enclosed goo to multiply its pollen by ×1.1–2.',
+ 490:'Each color boost stack grants another 10% pollen of its own color.',
+ 491:'Melody grants an extra 50% Critical Power while active.'
+};
+const comboSpawns={
+ 336:'Melody has a 25% chance to spawn a Shooting Star.',
+ 337:'Each time a Lion Bee gathers, it has a 10% chance to spawn a Shooting Star.',
+ 338:'Honey Gift spawns a Shooting Star.',
+ 339:'A new dark flame has a 5–10% chance to spawn a Shooting Star, increasing with bee level.',
+ 340:'A Tidal Wave hitting a balloon spawns a Shooting Star.',
+ 341:'Every 40th collector swing spawns a Shooting Star.',
+ 356:'A bursting Bloom can spawn a Shooting Star. Higher Bloom levels improve the chance.',
+ 386:'Inspire has a 25% chance to spawn a Shooting Star.',
+ 391:'Melody spawns three bubbles in the field.',
+ 402:'Triangulate spawns one Shooting Star per Red or Blue Boost token it collects.',
+ 405:'Melody grants +25% Super-Crit Power while active and has a 50% chance to spawn a Shooting Star.',
+ 434:'Catching a Bloom petal spawns a bubble in the field.',
+ 438:'Catching a Bloom petal spawns a flame in the field.',
+ 460:'Catching a coconut spawns a Shooting Star.',
+ 470:'Triangulate spawns a Shooting Star when it encloses at least five marks.',
+ 481:'Standing in a mark for five seconds spawns a Shooting Star.',
+ 493:'Defeated aphids drop a Stinger.'
+};
+const comboFlight={
+ 433:'Lobs that cross a field boundary bounce back into the field.',
+ 485:'Lobs rebound when they hit a Triangulate.'
+};
+const lobModifier=c=>c.s.some(s=>s.includes('Lob '))||!!comboFlight[c.id];
+const onlyFlight=c=>(!c.p||!!comboFlight[c.id])&&c.s.length>0&&c.s.every(s=>s.includes('Lob '));
+const lobIds=new Set([...Object.keys(comboLobs),...Object.keys(comboMixed)].map(Number));
+for(const c of C){
+ if(comboStats[c.id])c.s=comboStats[c.id];
+ if(c.id===432)c.p='';
+ c.delivery='Hive bonus';
+ for(const [kind,entries] of [['Lob',comboLobs],['Direct + lob',comboMixed],['Direct effect',comboDirect],['Field spawn',comboSpawns],['Lob behavior',comboFlight]]){
+  if(entries[c.id]){c.p=entries[c.id];c.delivery=kind;break}
+ }
+ if(c.id===405)c.delivery='Direct + spawn';
+ if(c.id===453)c.delivery='Spawn + lob';
+}
+
 "use strict";
 const keys=Object.keys, ents=Object.entries, vals=Object.values, copy=o=>JSON.parse(JSON.stringify(o)), clamp=(v,l=0,h=1)=>Math.max(l,Math.min(h,+v||0)), round=(n,d=2)=>+(+n).toFixed(d), sum=a=>a.reduce((s,b)=>s+b,0), seq=n=>Array.from({length:n},(_,i)=>i);
 const colors=['White','Red','Blue'], ranks=['None','Cadet','Hotshot','Ace','Master','Grandmaster'], rarity=['Mythic','Event','Legendary','Epic','Rare','Common'];
@@ -893,6 +1061,7 @@ def(tokens,'Honey Mark',3,60,x=>[mult('Convert Rate',.25*x),flat('Conversion Lin
 def(tokens,'Precision',10,60,x=>[pc('Super-Crit Chance',2*x)]);
 def(tokens,'Precise Mark',3,60,x=>[pc('Super-Crit Chance',7*x),pc('Critical Chance',7*x)]);
 def(tokens,'Bear Morph',1,60,'x2 Pollen');def(tokens,'Mother Bear Morph',1,60,'x2.5 Pollen|x1.5 Bee Gather Pollen');
+def(tokens,'Science Bear Morph',1,60,'x2 Pollen|+1 Conversion Links');
 def(tokens,'Tabby Blessing',1,60,'+25% Critical Power|+1% Critical Chance');
 def(tokens,'Tabby Blessing+',1,60,'+25% Critical Power|+1% Critical Chance|+1% Super-Crit Chance');
 def(tokens,'Festive Blessing',1,60,'+100% Instant Conversion|x2 Convert Rate');
@@ -942,10 +1111,16 @@ for(let [name,key,lo=2,hi=3,unit='x'] of [
 for(let [n,f,s] of [
  ['Honey Jar','Sunflower Field','+5% Honey Per Pollen'],['Stuffed Heart','Strawberry Field','+10% Bee Gather Pollen'],['Royal Jelly','Clover Field','+20% Bomb Pollen'],['Boxing Glove','Bamboo Field','+5% Bee Attack'],['Conical Flask','Pineapple Patch','+25% Convert Rate At Hive'],['Cast Iron Skillet','Pumpkin Patch','+3% Colorless Bee Pollen'],['Potpourri','Dandelion Field','+5% Nectar'],['Candy Cane Reindeer','Mountain Top Field','+20% Tool Pollen'],['Memory Match Champion','Stump Field','+5% Bee Ability Pollen'],['Digital Pet','Spider Field','+10% Event Bee Pollen|+5% Duped Ability Pollen'],['Electric Candle','Mushroom Field','+25% Rose Field Capacity|+15% Flame Pollen'],['Snowman','Blue Flower Field','+25% Pine Tree Forest Capacity|+15% Bubble Pollen'],['Partridge in a Stick Bug','Cactus Field','+25% Pepper Patch Capacity|+5% Gifted Bee Pollen'],['Bag of Honey','','+10% Epic Bee Pollen|+10% Honey From Tokens|+1% Honey Per Goo'],['Gummy Globe','Coconut Field','+10% Goo|+1% Super-Crit Chance']
 ])def(ornaments,n+' ornament',1,60,(['Gummy Globe','Digital Pet'].includes(n)?'+10% Capacity|':'+25% Convert Rate|')+(f?'+25% '+f+' Capacity|':'')+s);
-// BBM's ornament has its own bonuses, with no generic convert or field bonus.
+// Both Winter 2024 ornaments specify their complete bonuses here.
 // https://beeswarmsimulatorwiki.com/wiki/present/2024-winter/
-def(ornaments,'Bread Climp ornament',1,60,'+10% Capacity|+10% Bubble Pollen|+10% Instant Bee Gather Conversion|x5 Bumble Bee Pollen|+5% Super-Crit Power');
-buffs['Bread Climp ornament'].note='Bubble Bee Man (BBM) · Winter 2024 bonuses. ';
+for(let [name,giver,stats] of [
+ ['Bread Climp','Bubble Bee Man (BBM)','+10% Capacity|+10% Bubble Pollen|+10% Instant Bee Gather Conversion|x5 Bumble Bee Pollen|+5% Super-Crit Power'],
+ ['Steering Wheel','Sun Bear','+25% Convert Rate|+5% Legendary Bee Pollen|+5% Ability Token Lifespan']
+]){
+ const key=name+' ornament';
+ def(ornaments,key,1,60,stats);
+ buffs[key].note=giver+' · Winter 2024 bonuses. '
+}
 def(passives,'Coconut Combo',100,1,x=>[pc('Unique Instant Conversion',25+50*(x-1)/99),mult('Pollen',.2+.8*(x-1)/99),...['Red Pollen','Blue Pollen','White Pollen','Bee Attack','Honey From Tokens'].map(n=>pc(n,1+49*(x-1)/99))]);
 def(passives,'Gummy Bear Morph',1,1,'+24 Player Movespeed|+60 Jump Power|+75% Goo|+200% Goo Conversion|+200% Gummy Bee Movespeed|+1000% Gummy Bee Gather Amount|+300 Gummy Bee Attack');
 def(passives,'Coconut Haste Surge',1,1,'x1.5 Bee Movespeed|+10 Player Movespeed');
@@ -973,7 +1148,7 @@ const settings={
  ballRow:['Balloon row','',1,10,6],flight:['Flight per slot','s',0,1,.18],
  starCatch:['Shooting stars caught','%',0,100,10],bubbleTouch:['Bubble contact in 4s','%',0,100,25],
  collect:['Token pickup','%',0,100,85],travel:['Round trip','sec',0,300,12],patch:['Flower yield','×',.05,100,1],skill:['Ability yield','×',0,1000,1],convert:['Hive throughput','×',.01,1000,1],balloon:['Balloon share','%',-1,100,-1],visit:['Return every','min',1,60,12],guide:['Guiding Star here','%',0,100,0],goo:['Goo coverage','%',0,100,0],micro:['Micro-Converters','',0,1000,0],extra:['Other honey / min','',0,1e16,0],
- seed:['Random seed','',1,2147483646,42871],gum:['Gumdrops / min','',0,60,0],sting:['Stingers / min','',0,30,0],planter:['Planter sips / min','',0,100,0],blooms:['Bloom petals / min','',0,60,0],mob:['Mob encounters / hour','',0,200,0],fight:['Solo fight time','sec',1,120,4],
+ seed:['Random seed','',1,2147483646,42871],gum:['Gumdrops / min','',0,60,0],sting:['Stingers / min','',0,30,0],planter:['Planter sips / min','',0,100,0],blooms:['Bloom petals caught / min','',0,60,0],bloomPops:['Blooms popped / min','',-1,60,-1],bloomLevel:['Bloom level','',1,100,1],mob:['Mob encounters / hour','',0,200,0],fight:['Solo fight time','sec',1,120,4],
  target:['Target hit chance','%',0,100,75],mark:['Mark coverage','%',0,100,60],tri:['Triangle area','tiles',1,400,55],bloat:['Starting Bubble Bloat','min',0,150,0],tide:['Tide Blessing','min',0,240,0],bless:['Balloon Blessing','stacks',0,100,0],farms:['Field uptime','%',0,100,95]
 };
 function empty(){
@@ -1012,7 +1187,7 @@ function preset(kind){
  }
  return h
 }
-const aliases={'White Bee Convert Rate':'Colorless Bee Convert Rate','Convert At Hive':'Convert Rate At Hive','Flames Pollen':'Flame Pollen','Bee Energy':'Max Bee Energy','Rare Bee Bee Attack':'Rare Bee Attack','Color Boost duration':'Color Boost Duration','Ability Pollen':'Bee Ability Pollen'};
+const aliases={'Lob Bounces':'Lob Bounce','White Bee Convert Rate':'Colorless Bee Convert Rate','Convert At Hive':'Convert Rate At Hive','Flames Pollen':'Flame Pollen','Bee Energy':'Max Bee Energy','Rare Bee Bee Attack':'Rare Bee Attack','Color Boost duration':'Color Boost Duration','Ability Pollen':'Bee Ability Pollen'};
 const parsed=new Map();
 function decomp(s){
  if(parsed.has(s))return parsed.get(s);
@@ -1041,6 +1216,7 @@ const uniqueNames=ss=>[...new Set(ss.map(b=>b.n))];
 const limits=(k,ac)=>buffs[k].max+sum(ac.flatMap(o=>o.c.s).map(decomp).filter(t=>t&&(t[0]==='Max '+k+' Stacks'||(t[0]==='Max Color Boost Stacks'&&colors.some(c=>k===c+' Boost')))).map(t=>t[2]));
 // Fold bonuses in a stable order across slot moves and file imports.
 const orderedStats=(obj,ref)=>keys(ref).filter(k=>Object.hasOwn(obj,k)).map(k=>[k,obj[k]]);
+const bearUptime=s=>clamp((s['Bear Morph']||0)+(s['Mother Bear Morph']||0)+(s['Science Bear Morph']||0));
 function profile(h,matches,minute=0,trace=false){
  let ss=h.slots.filter(Boolean),f=h.field,config=h.sim,ac=h.combo?matches.active:[],stack={},L=ledger(trace),{add,a,p,fac,remain}=L;
  for(let n of uniqueNames(ss.filter(b=>b.g)).sort())add('Gifted '+n,B[n].bonus);
@@ -1073,8 +1249,8 @@ function profile(h,matches,minute=0,trace=false){
   let effects={301:['Haste','Bee Attack Speed',2],388:['Melody','Capacity',25],390:['Bear Morph','Unique Instant Conversion',25],405:['Melody','Super-Crit Power',25],406:['Baby Love','Unique Instant Conversion',25],408:['Blue Boost','Unique Instant Conversion',5],425:['Rage','Critical Power',10],426:['Rage','Super-Crit Chance',1],427:['Bomb Combo','Flame Pollen',10],444:['Rage','Flame Pollen',10],474:['Melody','Honey From Tokens',10],475:['Haste','Pollen',5],491:['Melody','Critical Power',50]};
  for(let {c} of ac){
   if(effects[c.id]){
-   let [k,n,v]=effects[c.id],q=stack[k]||0;if(c.id===390)q+=stack['Mother Bear Morph']||0;
-   if(q)add(c.n,[pc(n,v*q)])
+   let [k,n,v]=effects[c.id],q=c.id===390?bearUptime(stack):stack[k]||0;
+   if(q)add(c.n,c.id===390?[pc(n,v*q),pc('Flame Pollen',v*q)]:[pc(n,v*q)])
   }
   if(c.id===448||c.id===490)for(let col of colors){
    let q=stack[col+' Boost'];if(q)add(c.n,[pc(c.id===448?'Pollen':col+' Pollen',q*(c.id===448?1:10))])
@@ -1091,6 +1267,10 @@ function mixCode(h){
 // Keep original HL1 cards byte-compatible when the new fields are at defaults.
 function savedSettings(h){
  let v={...h};
+ if(v.sim){
+  v.sim={...v.sim};
+  for(let k of ['bloomLevel','bloomPops'])if(v.sim[k]===settings[k][4])delete v.sim[k]
+ }
  if(v.gather&&v.gather.home==='Walk'&&!v.gather.drift){
   const {home,drift,...g}=v.gather;v.gather=g
  }
@@ -1134,6 +1314,7 @@ function readBuild(t,old=empty(),sub=false){
   for(let k in nectars)if(obj.nec?.[k])h.nec[k]=clamp(obj.nec[k],0,24);
   h.stick=Array.from(new Set((obj.stick||[]).filter(s=>own(stickers,s))));h.stack=Math.round(clamp(obj.stack,0,60));
   for(let [k,[,,lo,hi]] of ents(settings))if(obj.sim?.[k]!==undefined)h.sim[k]=clamp(obj.sim[k],lo,hi);
+  h.sim.bloomLevel=Math.round(h.sim.bloomLevel);
   for(let [k,lo,hi] of [['lobCatch',-1,100],['waveHit',-1,100],['dupeDwell',0,100],['aim',0,1]])if(Number.isFinite(obj.sim?.[k]))h.sim[k]=Math.round(clamp(obj.sim[k],lo,hi));
   for(let k of ['peakBillions','peakAge'])if(Number.isFinite(obj.sim?.[k])&&obj.sim[k]>0)h.sim[k]=clamp(obj.sim[k],0,k==='peakAge'?15:1000000);
   if(obj.sim?.cloudFrom==='Auto'||own(cloudSources,obj.sim?.cloudFrom))h.sim.cloudFrom=obj.sim.cloudFrom;
@@ -2065,9 +2246,7 @@ function natroIni(text,h,source={}){
  return {...cards[0],natro:cleanNatro(c,h.patterns),messages:msgs}
 }
 
-// The in-game wording is "lob": a short opportunity to touch a flying
-// ability, separate from ordinary tokens. Source: Mixante snapshot, 18 Dec.
-const lobIds=new Set([302,304,305,307,308,312,318,321,325,331,332,333,334,343,346,347,349,358,359,360,363,378,379,380,381,383,385,387,393,394,395,396,400,401,410,411,412,413,414,419,420,421,424,430,435,440,441,442,443,444,449,450,451,453,456,457,458,459,461,464,466,467,468,471,474,476,477,479,484,487,489,494,495,497,499,502]);
+// Each catch consumes the lob. Misses can use one extra flight per bounce.
 function airborneState(p,seed){
  p.air=[];p.lobRoll=rand32(seed^0x252b7b^p.index);p.lobDepth=0;
  p.aimRoll=rand32(seed^0xa4cf69^p.index);p.targets=[];
@@ -2078,6 +2257,7 @@ function airborneStats(p){
  // geometry, including at the two endpoints used in sensitivity tests.
  let scale=Math.sqrt(p.L.fac('Lob Size')),speed=Math.max(.1,p.L.fac('Lob Speed'));
  p.airtime=clamp(1/speed,.5,5);
+ p.lobBounces=Math.max(0,Math.floor(p.L.a('Lob Bounce')));
  p.lobRadius=scale*.9;
  p.airChance=p.cfg.lobCatch>=0?clamp(p.cfg.lobCatch/100):clamp(.1*scale/speed)
 }
@@ -2090,7 +2270,7 @@ function planLob(p,t,now){
   let dx=(p.walk.path.cols-1)/2,dy=(p.walk.path.rows-1)/2;
   t.out=Math.abs(t.x)>dx||Math.abs(t.y)>dy;
   if(t.out&&p.ids.has(433)){
-   t.x=2*clamp(t.x,-dx,dx)-t.x;t.y=2*clamp(t.y,-dy,dy)-t.y;t.out=false
+   t.x=2*clamp(t.x,-dx,dx)-t.x;t.y=2*clamp(t.y,-dy,dy)-t.y;t.out=false;return true
   }
  }else{
   t.pick=p.lobRoll()<p.airChance?now+.5:Infinity
@@ -2106,7 +2286,7 @@ function aimTargets(p,b,now,size){
   let dx=x+i*6*Math.cos(a),dy=y+i*6*Math.sin(a);
   points.push({x:clamp(dx,-(cols-1)/2,(cols-1)/2),y:clamp(dy,-(rows-1)/2,(rows-1)/2),seen:false,hit:false})
  }
- p.targets.push({b,points,end:now+2.5,lob:p.lob,duped:p.duped,corruption:p.corruption})
+ p.targets.push({b,points,end:now+2.5,depth:p.lobDepth,lob:p.lob,duped:p.duped,corruption:p.corruption})
 }
 function scoreTargets(p,a,now,size,speed){
  let end=now>=a.end,standing=false;
@@ -2152,7 +2332,7 @@ const toolTime=[.8,.7,.6,.8,.8,.5,1,.5,.5,.9,.8,.47,1,.75,.5,.7,.7,.5,1,1];
 const toolSpan=[2,3,1,9,13,5,29,9,1,49,16,7,13,16,3,49,37,33,22,29];
 const buffDuration={'Red Boost':15,'Blue Boost':15,'White Boost':15,Haste:20,Focus:20,Rage:45,Melody:30,'Baby Love':30,Inspire:5,'Bomb Combo':5,'Bear Morph':30,'Mother Bear Morph':30,'Science Bear Morph':30,'Festive Blessing':10,'Beesmas Cheer':10,'Blue Bomb Sync':30,'Red Bomb Sync':30,'Flame Fuel':15,Precision:60,'Coconut Haste Surge':2,'Gummy Bear Morph':10,'Cloud Boost':8,'Field Corruption':20,'Gummyball Combo':8};
 const uptimeCombos={301:['Haste'],388:['Melody'],390:['Bear Morph','Mother Bear Morph','Science Bear Morph'],405:['Melody'],406:['Baby Love'],408:['Blue Boost'],425:['Rage'],426:['Rage'],427:['Bomb Combo'],444:['Rage'],448:['Red Boost','Blue Boost','White Boost'],474:['Melody'],475:['Haste'],490:['Red Boost','Blue Boost','White Boost'],491:['Melody']};
-const referenceEvents=new Set([301,330,334,440,464,467,493]);
+const referenceEvents=new Set([330,334,440,464,467,493]);
 const eventGroups={
  'Tokens':['Spawned','Picked up','Expired','Duplicated'],
  'Hive combos':['Triggers'],
@@ -2256,7 +2436,8 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
  fieldFrac=fields[field].slice(0,3).map(x=>x/sum(fields[field].slice(0,3)));
  }
  loadField();
- report.lobs={spawned:0,caught:0,pollen:0,sources:{}};
+ report.lobs={spawned:0,caught:0,bounces:0,expired:0,pollen:0,sources:{}};
+ report.blooms={popped:0,petals:0};
  report.aim={offered:0,hits:0,perfect:0};
  const out={Instant:0,Backpack:0,Balloons:0,Goo:0,'Tokens & extra':0,'Micro-Converters':0},curve=[0];
  let bag=0,bank=0,bankStart=0,used=0,collected=0,instant=0,phase=0,travelLeft=0,fieldTime=0,elapsed=0,travel=0,hiveTime=0,visits=0,blessing=h.sim.bless,convex=0;
@@ -2315,7 +2496,11 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
    p.touchRadius2=(cfg.bubbleTouch??25)/25;
    if(index)p.alt.route=p.walk.stats;else report.route=p.walk.stats
   }
-  p.bloomHooks=[356,393,394,395,456,457,458,434,438,441].some(k=>ids.has(k));
+  p.bloomHooks=[356,393,394,395,456,457,458,441].some(k=>ids.has(k));
+  p.petalHooks=ids.has(434)||ids.has(438);
+  p.bloomLevel=cfg.bloomLevel||1;p.bloomRate=bloomRate(cfg);
+  p.bloomRoll=rand32(seed^0x7da943^index);
+  p.contactRoll=rand32(seed^0x3e2b1^index);
   p.planterHooks=ids.has(396)||ids.has(459);
   p.sprinkler=keys(gear.Sprinkler).indexOf(build.gear.Sprinkler);
   p.team=build.slots.map((b,i)=>b?{...b,i}:null).filter(Boolean);
@@ -2343,7 +2528,9 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
    let rootSeed=(seed^Math.imul(idx+9,0x453da5a9)^Math.imul(index+1,0x4e82d7))>>>0;
    b.r=rand32(rootSeed);b.trial=rand32(rootSeed^0x091febed);b.pickup=rand32(rootSeed^0xc81bab37);b.travel=rand32(rootSeed^0x2b518233);b.footprint=rand32(rootSeed^0x613cbaa7);
    b.when=b.r()*b.dat.gs;b.rest=0;b.nextTry=0;b.pending=[];
-   b.abilities=skills(b).map(k=>{let f=family(k),v=timings[f];if(!v)throw Error(k);return {k,f,v,at:b.r()*v[1],queued:false}});
+   let learned=skills(b);
+   if(b.n==='Photon'&&ids.has(435))learned.push('Colorless Pulse');
+   b.abilities=learned.map(k=>{let f=family(k),v=timings[f];if(!v)throw Error(k);return {k,f,v,at:b.r()*v[1],queued:false}});
    b.info={n:b.n,l:b.l,g:b.g,slot:b.i,attempts:0,spawn:0,pick:0,gathers:0,rest:0,pollen:0,converted:0,cv:0,atk:0,abilityCounts:{}};
    if(!index&&detail)report.bees.push(b.info);
   });
@@ -2354,7 +2541,11 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
  function prepare(p,init=false){
   let h=visitProfile(p.build,field,schedule,!p.index),o=profile(h,p.m,minute,false),{L,stack,stars}=o,{p:pc,a,fac,remain}=L;
   p.baseSpeed=p.walk?.path.d.speed||18+a('Player Movespeed');
-  p.L=L;p.s=stack;p.stars=stars;p.att=0;p.cv=0;p.cvPer=0;p.ballPer=0;
+  p.L=L;p.s=stack;p.stars=stars;
+  // The manual share is already in the ledger. Only the remaining share
+  // can receive Forest Fire from a live Bear, Mother or Science morph.
+  p.forestFixed=p.ids.has(390)?bearUptime(stack):0;
+  p.att=0;p.cv=0;p.cvPer=0;p.ballPer=0;
   airborneStats(p);
   p.baseCap=Math.max(1,a('Capacity')*fac('Capacity')*fac(field+' Capacity'));
   p.cloudBonus=fac('Pollen',p.hasWind?1.5:1.25)*fac(field+' Pollen')*h.sim.patch;
@@ -2420,7 +2611,8 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
   let flames=1+heat*.2,sc=scorch?2+Math.min(3,p.scorch*.01):1;
   let cm=1+a('Mother Bear Morph')*1.5,marks=a('Pollen Mark'),hMark=a('Honey Mark');
   p.guide=guideM;p.pop=pop;p.scorching=scorch;p.gummy=gummy;
-  let morph=a('Bear Morph')+a('Science Bear Morph')+a('Mother Bear Morph');
+  let morph=clamp(a('Bear Morph')+a('Science Bear Morph')+a('Mother Bear Morph'));
+  let forest=I.has(390)?Math.min(1-p.forestFixed,morph):0;
   let comboP=(I.has(475)?a('Haste')*.05:0)+(I.has(448)?.01*sum(colors.map(c=>a(c+' Boost'))):0);
   let bonus=a('Coconut Combo')/100;
   const underCloud=a('Cloud Boost')>0;
@@ -2429,7 +2621,7 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
   p.power=p.cp+a('Melody')+.25*(a('Tabby Blessing')+a('Tabby Blessing+'))+(I.has(491)?.5*a('Melody'):0)+(I.has(425)?.1*a('Rage'):0);
   p.super=p.sc+2*a('Precision')+7*a('Precise Mark')+a('Tabby Blessing+')+(I.has(426)?a('Rage'):0);
   p.supower=(p.sp+(I.has(405)?.25*a('Melody'):0))*(1+.05*dark);
-  let boost=I.has(490)?.3:.2,extraIC=(1-(I.has(390)?.25*morph:0))*(1-(I.has(406)?.25*a('Baby Love'):0))*(1-(I.has(408)?.05*a('Blue Boost'):0));
+  let boost=I.has(490)?.3:.2,extraIC=(1-.25*forest/(1-.25*p.forestFixed))*(1-(I.has(406)?.25*a('Baby Love'):0))*(1-(I.has(408)?.05*a('Blue Boost'):0));
   let uic=clamp(p.ic*(underCloud?(p.hasWind?.8:.9):1)*extraIC*(bonus?.75-.5*bonus:1)*(1-a('Festive Blessing')));
   p.col=p.col||[];p.left=p.left||[];let cap=0;
   for(let i=0;i<3;i++){
@@ -2472,7 +2664,7 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
    if(r()*100<p.super+(b?.sup||0))scale*=p.supower+(b?.superpower||0)
   }
   if(p.duped&&kind!=='Gather'){scale*=p.L.fac('Duped Ability Pollen');rem*=p.L.remain('Unique Instant Duped Ability Conversion')*p.L.remain('Instant Duped Ability Conversion');if(p.corruption){let v=clamp((p.corruption-.08)/.12);scale*=1.1+1.9*v;rem*=.8-.7*v}}
-  if(p.lob){scale*=p.L.fac('Lob Pollen')*p.L.fac('Lob Ability Pollen');rem*=p.L.remain('Unique Lob Instant Conversion')}
+  if(p.lob){scale*=p.L.fac('Lob Pollen');rem*=p.L.remain('Unique Lob Instant Conversion')}
   let raw=0,toBag=0,inGoo=0,bluePollen=0,restores=kind==='Bubbles',isTool=kind==='Tool';
   let n=Math.max(1,Math.round(count)),per=typeof base==='number'?null:base;
   for(let u=0;u<n;u++){
@@ -2598,19 +2790,27 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
  }
  function later(p,delay,b,k,level=1){
   const follow=k==='Triangle'||k==='Fuzz burst';
-  p.delays.push({t:now+delay,b,k,level,lob:follow&&p.lob,duped:follow&&p.duped,corruption:p.corruption})
+  p.delays.push({t:now+delay,b,k,level,depth:follow?p.lobDepth:0,lob:follow&&p.lob,duped:follow&&p.duped,corruption:p.corruption})
  }
  function fireLater(p,a,fn){
-  p.lob=a.lob;p.duped=a.duped;p.corruption=a.corruption;
-  fn();p.duped=p.lob=false
+  p.lob=a.lob;p.lobDepth=a.depth||0;p.duped=a.duped;p.corruption=a.corruption;
+  fn();p.duped=p.lob=false;p.lobDepth=0
+ }
+ function launch(p,t){
+  if(planLob(p,t,now))combo(p,433);
+  // One spatial check per flight. A balloon can be struck even if the
+  // player misses the throw. Estimate contact from the shaded area.
+  t.balloonHit=p.ids.has(468)&&t.id!==468&&t.depth<3&&!t.out&&p.balloons.length>0&&
+   p.contactRoll()<1-Math.pow(1-49/size,p.balloons.length)
  }
  function lob(p,b,k,id,ordinary=false){
   if(!b||p.lobDepth>=3)return;
-  let t={b,k,id,ordinary,depth:p.lobDepth+1,bounce:p.ids.has(432)};
-  planLob(p,t,now);p.air.push(t);
+  let t={b,k,id,ordinary,depth:p.lobDepth+1,remaining:p.lobBounces};
+  launch(p,t);p.air.push(t);
   if(detail&&!p.index){
    let a=report.lobs; a.spawned++;
-   (a.sources[id]??={thrown:0,caught:0}).thrown++;
+   let src=a.sources[id]??={thrown:0,caught:0,bounces:0,abilities:{}};
+   src.thrown++;src.abilities[k]=(src.abilities[k]||0)+1;
    log(p,'Lob',k,'HC'+id)
   }
  }
@@ -2618,20 +2818,26 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
   for(let i=p.air.length-1;i>=0;i--){
    let t=p.air[i];
    let caught=p.active&&(t.pick<=now||t.x!=null&&!t.out&&crosses(p.walk,t,p.lobRadius**2));
+   if(t.balloonHit&&p.active){
+    t.balloonHit=false;p.lobDepth=t.depth;
+    if(combo(p,468))lob(p,t.b,'Blue Bomb',468);
+    p.lobDepth=0
+   }
    if(!caught&&now<t.until)continue;
-   if(!caught&&p.active&&t.bounce){
-    t.bounce=false;combo(p,432);planLob(p,t,now);continue
+   if(!caught&&p.active&&t.remaining>0){
+    t.remaining--;
+    if(detail&&!p.index){report.lobs.bounces++;report.lobs.sources[t.id].bounces++}
+    launch(p,t);continue
    }
    p.air.splice(i,1);
-   if(!caught)continue;
+   if(!caught){if(detail&&!p.index)report.lobs.expired++;continue}
    if(detail&&!p.index){
     report.lobs.caught++;report.lobs.sources[t.id].caught++;
     log(p,'Caught lob',t.k,'HC'+t.id)
    }
    p.lob=true;p.lobDepth=t.depth;
    cast(p,t.b,t.k,t.ordinary?0:1);
-   if(p.balloons.length&&t.id!==468&&combo(p,468))lob(p,t.b,'Blue Bomb',468);
-   if(family(t.k)==='Bomb'&&p.ids.has(494)&&combo(p,494,p.lobRoll()<.1))lob(p,t.b,'White Boost',494);
+   if(t.depth<3&&family(t.k)==='Bomb'&&p.ids.has(494)&&combo(p,494,p.lobRoll()<whiteOutChance))lob(p,t.b,'White Boost',494);
    p.lob=false;p.lobDepth=0
   }
  }
@@ -2692,9 +2898,16 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
   let d=(plus?8:7)+(plus?.25:.2)*b.l;
   d*=b.markTime*p.L.fac('Mark Duration')*p.L.fac(name+' Duration');
   let hit=p.rng()<p.cfg.mark/100;
-  p.marks.push({name,until:now+d,b,hit,bonus:false});
-  if(!hit)return;
-  applyBuff(p,name,d);
+  let m={name,until:now+d,b,hit,activated:false};
+  p.marks.push(m);
+  if(hit){applyBuff(p,name,d);activateMark(p,m)}
+ }
+ // Coverage represents contact. Staying, re-entry and Mark Surge extensions
+ // all share this mark's latch. Each newly placed Mark or Mark+ gets its own.
+ function activateMark(p,m){
+  if(!p.active||!m.hit||m.activated)return;
+  m.activated=true;
+  let {name,b}=m;
   if(name==='Honey Mark'){
    if(combo(p,304))lob(p,b,'Honey Gift',304);
    if(combo(p,419))lob(p,b,'Blue Bomb+',419)
@@ -2710,12 +2923,23 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
   let mul=1+.5*n;
   if(p.ids.has(488)){let used=consume(p,p.cfg.tri);if(combo(p,488,used>0))mul*=1+clamp(used*.1)}
   harvest(p,b,'Triangulate',p.cfg.tri,10+2*b.l,mul*p.L.fac('Triangulate Pollen')*p.L.fac('Mark Ability Pollen'),(mt('Honey Mark')?.5:1)*p.L.remain('Unique Instant Triangulate Conversion'),mt('Precise Mark'),mt('Pollen Mark')?2:1);
-  if(combo(p,402))shoot(p,b,Math.floor(get(p,'Red Boost')+get(p,'Blue Boost')));
+  // Resolve contacts against existing objects first. No deflecting lobs
+  // this triangle is about to create, or reusing already-active buffs.
+  const area=clamp(p.cfg.tri/size);
+  if(p.ids.has(485))for(let t of p.air)if(!t.out&&t.until>=now&&p.contactRoll()<area&&combo(p,485))launch(p,t);
+  if(p.ids.has(402)||p.ids.has(430))for(let t of p.tokens){
+   if(t.dupe||t.tri||t.born>now||t.end<now)continue;
+   let id=t.k==='Red Boost'||t.k==='Blue Boost'?402:t.k.startsWith('Buzz Bomb')?430:0;
+   if(!p.ids.has(id)||p.contactRoll()>=area)continue;
+   t.tri=true;t.pick=now;combo(p,id);
+   if(id===402)shoot(p,b);else lob(p,b,'Buzz Bomb+',430)
+  }
   if(combo(p,470,n>=5))shoot(p,b);
   if(combo(p,484))lob(p,b,'Buzz Bomb+',484);
-  if(combo(p,430,p.tokens.some(t=>t.k.startsWith('Buzz Bomb'))))lob(p,b,'Buzz Bomb+',430);
-  if(p.ids.has(485))for(let t of p.air)if(!t.deflected&&combo(p,485)){t.deflected=true;planLob(p,t,now)}
-  if(combo(p,502,p.flames.length+p.bubbles.length>0)){if(p.flames.length)p.flames.pop();else p.bubbles.pop();lob(p,b,'Buzz Bomb+',502)}
+  if(p.ids.has(502))for(let list of [p.flames,p.bubbles])for(let i=list.length-1;i>=0;i--){
+   if(list[i].until<=now||p.contactRoll()>=area)continue;
+   list.splice(i,1);combo(p,502);lob(p,b,'Buzz Bomb+',502)
+  }
  }
 
 
@@ -2725,6 +2949,7 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
   let l=b.l,f=family(k),r=p.rng,I=p.ids;
   const roll=(id,ch=1)=>I.has(id)&&combo(p,id,ch===1||r()<ch);
   const extra=(id,s,ch=1)=>{if(roll(id,ch))lob(p,b,s,id)};
+  if(k==='Field kill'){if(roll(343))lob(p,b,'Red Bomb',343);return}
   if(k==='Coconut'){coconut(p,b);return}
   if(k==='Shooting Star'){
    if(!p.index)report.contacts.stars++;
@@ -2776,7 +3001,7 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
    let val=i===0?7:i===2?[get(p,'Blue Bomb Sync')?10:0,get(p,'Blue Bomb Sync')&&get(p,'Red Bomb Sync')?10:0,10]:[get(p,'Red Bomb Sync')?10:0,10,get(p,'Blue Bomb Sync')&&get(p,'Red Bomb Sync')?10:0];
    harvest(p,b,'Bombs',count,val,mult,(get(p,'Festive Mark')?0:p.bombR*p.bombLeft[i]));
    applyBuff(p,'Bomb Combo');if(haze>now)pollinate(p,Math.ceil(count*.15));
-   if(!depth){extra([359,308,307][i],k,.2);if(!i&&roll(449,clamp(.25+.025*l)))lob(p,b,r()<.5?'Red Boost':'Blue Boost',449)}
+   if(!depth){extra([359,308,307][i],k,.2);if(!i&&roll(449,clamp(.25+.025*l,.25,.75)))lob(p,b,r()<.5?'Red Boost':'Blue Boost',449)}
    extra(318,'Glob');extra(477,'Tiny Bomb')
   }else if(f==='Mark')mark(p,b,k);
   else if(f==='Honey Gift'){
@@ -2784,7 +3009,14 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
    if(roll(338))shoot(p,b);
    if(!depth)extra(378,k,.75);extra(379,'Red Boost');extra(380,'Blue Bomb+');extra(381,'White Boost');extra(443,'Buzz Bomb+')
   }else if(f==='Pulse'){
-   pulse(p,b,k==='Colorless Pulse'?0:k.startsWith('Blue')?2:1);if(p.dual&&k!=='Colorless Pulse')pulse(p,b,k.startsWith('Blue')?1:2);if(k!=='Colorless Pulse'&&roll(305))lob(p,b,'Colorless Pulse',305)
+   if(k==='Colorless Pulse'){
+    pulse(p,b,0);
+    if(roll(435)){lob(p,b,'Red Pulse',435);lob(p,b,'Blue Pulse',435)}
+   }else{
+    let color=k==='Blue Pulse'?2:1;
+    pulse(p,b,color);extra(305,'Colorless Pulse');
+    if(p.dual){pulse(p,b,3-color);extra(305,'Colorless Pulse')}
+   }
   }else if(f==='Fetch'){
    extra(302,'Buzz Bomb');extra(401,'Focus');if(k==='Reindeer Fetch'&&r()<p.pick)applyBuff(p,'Reindeer Guidance',60)
   }else switch(k){
@@ -2842,7 +3074,7 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
    case 'Beamstorm':
     if(roll(322))for(let i=0;i<25+2*l;i++){let j=r()*size|0;tierTotal+=5-tier[j];tier[j]=5;available[j]=90;until[j]=step+60*rate}
     harvest(p,b,'Beamstorm',25+2*l,90,2,b.g?0:1,false,1.5);
-    if(roll(435)){pulse(p,b,0);lob(p,b,'Red Pulse',435);lob(p,b,'Blue Pulse',435)}break;
+    break;
    case 'Scratch':harvest(p,b,k,7+l,12,1+((p.s['Tabby Love']||0)+p.tab)/100,1,b.g);
     if(roll(333))for(let a of p.team)if(a.n==='Lion')lob(p,a,'Buzz Bomb+',333);
     if(roll(387)){pollinate(p,7+l);lob(p,b,'Inspire',387)}break;
@@ -2970,12 +3202,16 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
  }
 
 
+ function hitMarks(p,b,tiles){
+  if(!b||!p.ids.has(489))return;
+  for(let m of p.marks)if(m.until>now&&p.contactRoll()<clamp(tiles/size)&&combo(p,489))lob(p,b,'Buzz Bomb',489)
+ }
  function shuriken(p,b,n){
   let hits=Math.round(p.team.length*.13*n);
   drain(p,hits*(1e4+.07*p.cvp));
   harvest(p,null,'Petals',n*5,5,p.L.fac('Petal Pollen'));
   sweepBubbles(p,n*5,true);
-  if(b&&p.marks.length&&combo(p,489))lob(p,b,'Buzz Bomb',489)
+  hitMarks(p,b,n*5)
  }
  function swing(p){
   let i=p.toolIndex,r=p.rng,b=p.team[0],d=gear.Tool[p.tool],cycle=toolTime[i],span=toolSpan[i];
@@ -3004,16 +3240,16 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
     if(b&&combo(p,340))shoot(p,b);if(b&&combo(p,450))lob(p,b,'Buzz Bomb+',450)
    }
    sweepBubbles(p,large?81:49,true);
-   if(b&&p.marks.length&&combo(p,489))lob(p,b,'Buzz Bomb',489);
+   hitMarks(p,b,large?81:49);
   }
   if(i===17)for(let a of p.flames){
    if(!a.dark&&r()<.18){a.dark=true;proc(p,'Dark Flame');p.dark=Math.min(100,(p.dark||0)+1);p.darkEnd=now+10;
-    if(b&&p.ids.has(339)&&combo(p,339,r()<.05+.0025*b.l))shoot(p,b)}
+    if(b&&p.ids.has(339)&&combo(p,339,r()<Math.min(.1,.05+.0025*b.l)))shoot(p,b)}
   }
   if(i===19&&p.gummyBall>=1000){
    proc(p,'Gummyball');p.gummyBall=0;spread(p,180);applyBuff(p,'Gummyball Combo');
    harvest(p,null,'Gummyball',150,12,p.toolMult,.5);
-   if(b&&p.marks.length&&combo(p,489))lob(p,b,'Buzz Bomb',489)
+   hitMarks(p,b,150)
   }
  }
  function environment(p){
@@ -3035,7 +3271,7 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
    for(let [j,a] of combatants.entries()){
     a.battle=now+duration;
     if(a.index){a.alt.help++;a.alt.damage+=strengths[j]/power}
-    if(a.team.length&&combo(a,343))cast(a,a.team[0],'Red Bomb',1)
+    if(a.team.length&&a.ids.has(343))later(a,duration,a.team[0],'Field kill')
    }
    log(p,'Combat','Shared encounter',duration+' seconds')
   }
@@ -3043,11 +3279,16 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
    if(p.ids.has(396)&&combo(p,396,r()<.1))lob(p,b,'Inspire',396);
    if(combo(p,459)){let a=p.team[r()*p.team.length|0],list=a.abilities.filter(x=>!x.v[5]);if(list.length)lob(p,a,list[r()*list.length|0].k,459)}
   }
-  if(p.bloomHooks&&c.blooms&&r()<c.blooms/120){
-   if(p.ids.has(356)&&combo(p,356,r()<Math.min(1,.05*b.l)))shoot(p,b);
+  // A Bloom bursts once. Picking up its petals is a separate event.
+  if(p.bloomHooks&&p.bloomRate&&p.bloomRoll()<p.bloomRate/120){
+   if(!p.index)report.blooms.popped++;
+   if(p.ids.has(356)&&combo(p,356,p.bloomRoll()<Math.min(1,.05*p.bloomLevel)))shoot(p,b);
    for(let [id,k] of [[393,'Red Boost'],[394,'Blue Bomb+'],[395,'Buzz Bomb+'],[456,'Red Bomb'],[457,'Blue Boost'],[458,'Honey Gift']])if(combo(p,id))lob(p,b,k,id);
-   if(combo(p,434))bubble(p,b);if(combo(p,438))flame(p,b);
-   if(p.ids.has(441)&&combo(p,441,r()<clamp(.05*b.l,.1,1)))lob(p,b,'White Boost',441)
+   if(p.ids.has(441)&&combo(p,441,p.bloomRoll()<petalChance(p.bloomLevel)))lob(p,b,'White Boost',441)
+  }
+  if(p.petalHooks&&c.blooms&&p.bloomRoll()<c.blooms/120){
+   if(!p.index)report.blooms.petals++;
+   if(combo(p,434))bubble(p,b);if(combo(p,438))flame(p,b)
   }
  }
  function objects(p){
@@ -3069,6 +3310,7 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
   for(let i=p.marks.length-1;i>=0;i--){
    let m=p.marks[i];
    if(m.until<=now){p.marks.splice(i,1);continue}
+   if(m.hit&&!m.activated)activateMark(p,m);
    if(m.hit&&p.active&&p.ids.has(481)&&(m.time=(m.time||0)+.5)>=5&&combo(p,481)){shoot(p,m.b);m.time=0}
   }
   if(p.marks.length||p.hasMarks){
@@ -3098,14 +3340,17 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
    if(p.tornado>now&&p.active&&!p.remote){
     harvest(p,p.wind,'Tornado',49,Math.floor(3.5+p.wind.l/3),p.L.fac('Tornado Pollen'));
     sweepBubbles(p,49);
-    if(p.flames.length&&combo(p,331))lob(p,p.wind,'Red Bomb',331)
+    if(p.ids.has(331))for(let a of p.flames)if(a.until>now&&p.contactRoll()<49/size&&combo(p,331))lob(p,p.wind,'Red Bomb',331)
    }
    p.heat=Math.max(0,p.heat-1);
    for(let i=p.flames.length-1;i>=0;i--){
     let a=p.flames[i];if(a.until<=now){p.flames.splice(i,1);continue}
     if(!p.active)continue;
     if(r()<p.pick*.3)p.heat=Math.min(20,p.heat+2);
-    let mul=(1+.1*a.b.l)*a.b.flameMult*p.flamePower*(1+(p.ids.has(427)?.1*active(p,'Bomb Combo'):0)+(p.ids.has(444)?.1*active(p,'Rage'):0));
+    let morphed=active(p,'Bear Morph')||active(p,'Science Bear Morph')||active(p,'Mother Bear Morph');
+    let forest=p.ids.has(390)&&morphed ? .25*(1-p.forestFixed) : 0;
+    let bonus=forest+(p.ids.has(427)?.1*active(p,'Bomb Combo'):0)+(p.ids.has(444)?.1*active(p,'Rage'):0);
+    let mul=(1+.1*a.b.l)*a.b.flameMult*(bonus?p.L.fac('Flame Pollen',1+bonus):p.flamePower);
     harvest(p,a.b,'Flames',9,[3,5,2],mul,Math.max(0,p.flameRem-(a.dark?p.darkIC:0)-(p.scorching?.5:0)));
     if(p.scorching)drain(p,p.cvp*5);
     if(active(p,'Flame Fuel'))drain(p,5e4+.1*p.cvp)
@@ -3221,6 +3466,7 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
    for(let p of players)if(!p.remote){
     if(!p.index)bank+=sum(p.balloons.map(b=>b.stored));
     for(let t of p.tokens)expireToken(p,t);
+    if(detail&&!p.index)report.lobs.expired+=p.air.length;
     for(let k of ['air','targets','bubbles','tokens','balloons','marks','frogs','flames','summons','delays'])p[k].length=0;
     p.print=new Float32Array(size);p.aura=0;p.glitch=0;delete p.dyn['Cloud Boost'];
     if(p.walk){p.walk.path=routePath(p.walk.path.d,size,p.build.patterns);restartWalk(p.walk)}
@@ -3488,7 +3734,10 @@ function hiveRun(h,seed=h.sim.seed,detail=true,preMatch=null,previewOnly=false,t
     recordFill();
     if(main.guide>1)report.guided+=.5;
     report.tier+=tierTotal/size;
-    for(let id of conditional)if(uptimeCombos[id].some(k=>get(main,k)>0))report.conditions[id]=(report.conditions[id]||0)+.5;
+    for(let id of conditional){
+     let chance=clamp(sum(uptimeCombos[id].map(k=>upFraction(k))));
+     if(chance)report.conditions[id]=(report.conditions[id]||0)+.5*chance
+    }
     for(let k in main.dyn)if(active(main,k)){avg[k]=(avg[k]||0)+active(main,k);times[k]=(times[k]||0)+1}
     for(let k in main.star)if(main.star[k]>now)times[k]=(times[k]||0)+1
    }
@@ -3946,7 +4195,7 @@ function compLegal(s,slots){
 // is an opportunity to use a bonus. No credit is awarded for match count.
 const bluePicks=new Set([327,336,340,342,351,352,361,364,366,376,388,391,417,418,463,480]);
 const isBlueFarm=h=>h.boostPlan?.mode==='blue'||(fields[h.field][2]>50&&(h.gear.Tool==='Tide Popper'||h.gear.Mask==='Diamond Mask'||h.slots.filter(b=>isTrio(b)).length>=15));
-function comboIssue(h,c,slots=h.slots){
+function comboIssue(h,c,slots=h.slots,board=null){
  let fieldsUsed=h.boostPlan?.mode==='blue'&&h.field!=='Ant Field'?[h.field,...blueDraws.slice(0,h.boostPlan.snail?4:3).map(d=>d[0])]:[h.field];
  if(!c.p&&c.s.length){
   for(let [i,color] of colors.entries())if(c.s.every(s=>new RegExp(' '+color+' (?:Pollen|Field Capacity|Conversion)$').test(s))&&fieldsUsed.every(f=>fields[f][i]===0))
@@ -3961,26 +4210,28 @@ function comboIssue(h,c,slots=h.slots){
  if([324,403].includes(c.id)&&!h.sim.mob&&!h.sim.sting)return 'No combat or Star Saw';
  if(c.id===340&&h.gear.Tool!=='Tide Popper')return 'Needs Tide Popper';
  if(c.id===339&&h.gear.Tool!=='Dark Scythe')return 'Needs Dark Scythe';
- if([301,343].includes(c.id)&&!h.sim.mob)return 'No encounters';
+ if(c.id===301&&!h.sim.mob)return 'No encounters';
+ if(board&&onlyFlight(c)&&!board.active.some(({c:x})=>lobIds.has(x.id)&&!referenceEvents.has(x.id)&&![468,494].includes(x.id)&&(x.id!==343||h.sim.mob)))return 'No lob source';
  if([459].includes(c.id)&&!h.sim.planter)return 'No planter sips';
- if(!c.s.length&&/Bloom/.test(c.p)&&!h.sim.blooms)return 'No bloom petals';
+ if([434,438].includes(c.id)&&!h.sim.blooms)return 'No petals caught';
+ if(!c.s.length&&/Bloom/.test(c.p)&&![434,438].includes(c.id)&&!bloomRate(h.sim))return 'No Blooms popped';
  if(c.id===460&&h.gear.Bag!=='Coconut Canister')return 'No coconut passive';
  if([340,327].includes(c.id)&&!slots.some(b=>b?.n==='Buoyant')&&!(h.alts||[]).some(a=>a.enabled!==false&&a.role!=='remote'&&a.sim.farms>0&&a.slots.some(b=>b?.n==='Buoyant'&&b.g)))return 'No balloons';
- if(!c.s.length&&lobIds.has(c.id)&&h.sim.lobCatch===0)return 'Lob catches disabled';
+ if((!c.s.length&&comboLobs[c.id]||onlyFlight(c))&&h.sim.lobCatch===0)return 'Lob catches disabled';
  return ''
 }
 // Conservative macro search policy only. The hourly model still evaluates
 // every effect on the actual board, including lob catches and trade-offs.
-const blueAvoid=c=>lobIds.has(c.id)||c.s.some(s=>/^-\d+(?:\.\d+)?% Blue Pollen$/.test(s));
+const blueAvoid=c=>lobIds.has(c.id)||onlyFlight(c)||c.s.some(s=>/^-\d+(?:\.\d+)?% Blue Pollen$/.test(s));
 function skipLayout(h,matched,base,slots,blue,protect=false){
  return matched.active.some(({c,p})=>{
   if(base.includes(c.id)&&(!blue||protect||p.every(i=>h.locks?.includes(i))))return false;
-  return (blue&&blueAvoid(c))||comboIssue(h,c,slots)
+  return (blue&&blueAvoid(c))||comboIssue(h,c,slots,matched)
  })
 }
 function isolateCombos(h,n,send=()=>{}){
  const matchBase=match(h.slots),active=matchBase.active,total=(1+active.length)*n;
- let tested=0,means=[],rows=active.map(({c})=>({id:c.id,name:c.n,reason:comboIssue(h,c),diffs:[]}));
+ let tested=0,means=[],rows=active.map(({c})=>({id:c.id,name:c.n,reason:comboIssue(h,c,h.slots,matchBase),diffs:[]}));
  const run=(m,seed)=>{
   let v=hiveRun(h,seed,false,m);
   send({progress:++tested/total,label:tested+' of '+total+' simulated hours'});return v
@@ -4599,7 +4850,7 @@ function persist(k,x){if(editor&&k==='current')return;try{localStorage.setItem('
 let h;try{h=readBuild(JSON.stringify(storeRead('current',preset('Blue'))))}catch{h=preset('Blue')}
 let library=storeRead('builds',[]);if(!Array.isArray(library))library=[];
 let baseOnly=false,editor=null,job=null,jobKey='',lastSearch=null,lastMC=null;
-let tab='Builder',gearTab='Equipment',buffTab='Field & blessings',comboTab='All',tool='Edit',paint='',pick=-1,patternPick=null,inspect=-1,draft=null,modalKey='',view='All',color='',filter='',textQuery='',buffQuery='',comboQuery='',stickQuery='',result,historyList=[],future=[],sortStats='',keepCombo=-1,calUnit='B',comparison=null;
+let tab='Builder',gearTab='Equipment',buffTab='Field & blessings',comboTab='All',comboKind='All',tool='Edit',paint='',pick=-1,patternPick=null,inspect=-1,draft=null,modalKey='',view='All',color='',filter='',textQuery='',buffQuery='',comboQuery='',stickQuery='',result,historyList=[],future=[],sortStats='',keepCombo=-1,calUnit='B',comparison=null;
 let toastTimer;
 const toast=t=>{clearTimeout(toastTimer);let el=$('#toast');el.textContent=t;el.classList.add('show');toastTimer=setTimeout(()=>el.classList.remove('show'),3000)};
 function resetTools(){paint='';pick=-1;patternPick=null;tool='Edit';keepCombo=-1}
@@ -4671,7 +4922,7 @@ function builder(){
  <aside class="side"><section class="card forecast">${pic('Honey','pot')}<h3 class="row">${ic('chart',17)}One simulated hour</h3><div class="amount">${result.pending?'<span class="calculating">Simulating…</span>':fmt(result.total)+'<small>/hr</small>'}</div><div class="quickfield">${mini('pine')}${select('field',keys(fields),h.field,'Farm field')}</div>${rateNotice('builder')}<div class="compLaunch">${btn('nav:Sim',ic('chart',17)+'Simulator','btn')}${compButton()}</div></section>
  <section class="card stats">${row('<h2>Hive stats</h2>',go('stats','View all'))}<div class="statlist">${j(statRows.map(([icon,k,v])=>`<div class="statrow">${mini(icon)}${k}<b>${v}</b></div>`))}</div></section>
  <section class="card peek">${row('<div class="row"><h2>Hive combos</h2>'+tag(h.combo?combo.length+' active':'Off',h.combo?'good':'')+'</div>',go('nav:Combos','All'))}
- <div class="list">${combo.length?j(combo.map(({c})=>btn('combo:'+c.id,pattern(c,26)+`<div class="grow"><strong>${esc(c.n)}</strong><small>${esc(c.s[0]||c.p)}</small></div>`+ic('next',16),'combo-line',`data-combo="${c.id}"`))):'<div class="note">No matches yet. '+go('nav:Combos','Browse combos')+'</div>'}</div></section></aside></div>`
+ <div class="list">${combo.length?j(combo.map(({c})=>btn('combo:'+c.id,pattern(c,26)+`<div class="grow"><strong>${esc(c.n)}</strong><small>${esc(c.p||c.s.join(' · '))}</small></div>`+ic('next',16),'combo-line',`data-combo="${c.id}"`))):'<div class="note">No matches yet. '+go('nav:Combos','Browse combos')+'</div>'}</div></section></aside></div>`
 }
 function place(n,i){
  if(B[n].r==='Event'&&h.slots.some((b,k)=>k!==i&&b?.n===n)){toast('Only one '+n+' Bee can join a hive. Use Swap to move it.');return}
@@ -4802,7 +5053,7 @@ function buffList(){
    if(k==='Field Boost'&&h.boostPlan&&h.field!=='Ant Field')hint=(h.boostPlan.mode==='active'?'Glitter Extend uses up to 15 minutes at full uptime. ':'Your Simulator boost plan replaces this buff. ')+hint;
    body+=`<div class="well buffline ${v?'filled':''}">${row(title(k,esc(hint+stats)),toggle('buff:'+k,!!v,k))}${v?'<div class="wrap">'+(max>1?lab((k==='Coconut Combo'?'Strength %':k==='Bubble Bloat'?'Multiplier':k==='Puffshroom Blessing'?'Bonus %':'Stacks')+' · Max '+max,number('bf:'+k+':x',v.x,k==='Bubble Bloat'?1:spec.step,max,spec.step,k+' stacks')):'')+(fixed?'':lab('Minutes',number('bf:'+k+':t',v.t,1,60,1,k+' minutes'))+lab('Uptime %',number('bf:'+k+':up',v.up,1,100,1,k+' uptime')) )+'</div>':''}</div>`
   }
-  if(body)out+='<h3>'+g+'</h3>'+(g===bloom?'<p class="note">Petals last 10 seconds per stack. Set average uptime within each minute. Boosts interpolate between the minimum and maximum.</p>':g===ornaments?'<p class="note">Ornaments start off in every preset. Bread Climp uses the <a href="https://beeswarmsimulatorwiki.com/wiki/present/2024-winter/" target="_blank" rel="noopener noreferrer">Winter 2024 bonuses</a>.</p>':'')+body
+  if(body)out+='<h3>'+g+'</h3>'+(g===bloom?'<p class="note">Petals last 10 seconds per stack. Set average uptime within each minute. Boosts interpolate between the minimum and maximum.</p>':g===ornaments?'<p class="note">Ornaments are off by default. Bread Climp and Steering Wheel use their <a href="https://beeswarmsimulatorwiki.com/wiki/present/2024-winter/" target="_blank" rel="noopener noreferrer">Winter 2024 bonuses</a>.</p>':'')+body
  }
  return out||emptyMsg('No matching buffs.')
 }
@@ -4817,24 +5068,43 @@ function changeBuff(k){
 
 function combosPage(){
  let {active,near,blocked}=result.m;
- return `<div class="page stack">${pageHead('Hive combos','200 patterns from Mixante · Test realm · 18 Dec 2026',liveTop())}
+ return `<div class="page stack">${pageHead('Hive combos',C.length+' patterns · Test realm · 19 Dec 2026 balance update',liveTop())}
  <section class="card pad stack"><div class="between wrap optcall">${title('Hourly combo optimizer','Rearrange existing bees and compare simulated honey per hour.') }${optButton()}</div>${row(title('Include combo bonuses','Matches keep their orientation. Each shape counts once. A slot can belong to one match. Lower IDs take priority.'),toggle('comboSwitch',h.combo,'Include combo bonuses'))}
- <div class="between wrap">${seg([['All','All 200'],['Active','Matched '+active.length],['Near','One change '+near.length],['Blocked','Overlapping '+blocked.length]],comboTab,'ct')}${search('comboSearch','Search combos or bonuses…',comboQuery)}</div></section>
+ <div class="between wrap">${seg([['All','All '+C.length],['Active','Matched '+active.length],['Near','One change '+near.length],['Blocked','Overlapping '+blocked.length]],comboTab,'ct')}<div class="wrap comboFilters">${select('comboKind',[['All','All effects'],['Patch','New & updated ('+comboUpdates.size+')'],['Lob','Creates a lob'],['Direct','Direct effects'],['Spawn','Field spawns'],['Flight','Lob modifiers'],['Static','Hive bonuses']],comboKind,'Filter by combo effect')}${search('comboSearch','Search combos or bonuses…',comboQuery)}</div></div>
+ <small class="comboKey"><b>Lob</b> requires a catch. <b>Direct</b> applies when the condition is met. <b>Field spawn</b> creates an object with its own pickup or contact rules. Hive bonuses stay active while matched.</small></section>
  ${focusChecklist()}<div class="comboGrid" id="comboList">${comboList()}</div></div>`
 }
 const found=(c,m)=>m.active.find(x=>x.c.id===c.id),brief=c=>[...c.s,c.p].filter(Boolean).join(' · '),needed=c=>c.a.map(([n,,,g])=>(g?'★ ':'')+n).join(' · ')+(c.m?' · '+c.m+' on all':'');
+function kindMatches(c){
+ switch(comboKind){
+  case 'Patch':return comboUpdates.has(c.id);
+  case 'Lob':return lobIds.has(c.id);
+  case 'Direct':return !!(comboDirect[c.id]||comboMixed[c.id]||c.id===405);
+  case 'Spawn':return !!comboSpawns[c.id]||c.id===453;
+  case 'Flight':return lobModifier(c);
+  case 'Static':return !!c.s.length;
+  default:return true
+ }
+}
+const deliveryLabel=c=>tag(c.delivery,lobIds.has(c.id)?'violet':comboSpawns[c.id]?'blue':comboDirect[c.id]?'good':'');
 function comboList(){
  let m=result.m,src=comboTab==='All'?C:({Active:m.active,Near:m.near,Blocked:m.blocked})[comboTab].map(x=>x.c);
- return j(src.filter(c=>('HC'+c.id+' '+c.n+' '+needed(c)+' '+brief(c)).toLowerCase().includes(comboQuery.toLowerCase())).map(c=>{
+ if(comboKind==='Patch')src=[...src.filter(c=>c.provisional),...src.filter(c=>!c.provisional)];
+ return j(src.filter(c=>kindMatches(c)&&('HC'+c.id+' '+c.n+' '+needed(c)+' '+c.delivery+' '+brief(c)).toLowerCase().includes(comboQuery.toLowerCase())).map(c=>{
   let on=found(c,m),near=m.near.some(x=>x.c===c),locked=m.blocked.some(x=>x.c===c);
-  return btn('combo:'+c.id,`<div class="between"><small>HC${c.id}</small>${on?(h.combo&&comboIssue(h,c)?focusLabel(c):tag(h.combo?'Active':'Matched','good')):locked?tag('Overlaps','red'):near?tag('One change','gold'):c.m?tag(c.m,'violet'):ic('next',15)}</div><div class="preview">${pattern(c,44)}</div><div><h3>${esc(c.n)}</h3><p class="soft small">${esc(brief(c))}</p></div><small>${esc(needed(c))}</small>`,'card combocard '+(on?'matched':''))
+  return btn('combo:'+c.id,`<div class="between"><small>${c.provisional?'New · ':''}HC${c.id}</small>${on?(h.combo&&comboIssue(h,c,h.slots,m)?focusLabel(c):tag(h.combo?'Active':'Matched','good')):locked?tag('Overlaps','red'):near?tag('One change','gold'):c.m?tag(c.m,'violet'):ic('next',15)}</div><div class="preview">${pattern(c,44)}</div><div><h3>${esc(c.n)}</h3><div class="comboEffect">${deliveryLabel(c)}${c.p&&c.s.length?tag('Hive bonus'):''}</div>${c.s.length?'<p class="small comboStats">'+esc(c.s.join(' · '))+'</p>':''}${c.p?'<p class="soft small">'+esc(c.p)+'</p>':''}</div><small>${esc(needed(c))}</small>`,'card combocard '+(on?'matched':''))
  }))||emptyMsg('No matching combos.')
 }
 function comboInfo(c){
  let m=result.m,current=found(c,m),near=m.near.find(x=>x.c===c),conflict=m.blocked.find(x=>x.c===c),pos=current||near||conflict;
  let note=current?'Matched in slots ':near?'One change away in slots ':conflict?'Overlaps another combo in slots ':'';
  let html=`<div class="preview">${pattern(c,58)}</div><div class="wrap">${j(c.a.map(([n,,,g])=>tag((g?'★ ':'')+n,g?'gold':'')))}</div>${c.m?'<b>Each bee needs a '+c.m+' mutation.</b>':''}
- ${pos?'<div class="well">'+note+pos.p.map(i=>i+1).join(', ')+'.</div>':''}<strong>${esc(c.s.join(' · '))}</strong>${c.p?'<p>'+esc(c.p)+'</p>':''}
+ ${pos?'<div class="well">'+note+pos.p.map(i=>i+1).join(', ')+'.</div>':''}${c.s.length?'<div class="stack">'+tag('Hive bonus')+'<strong>'+esc(c.s.join(' · '))+'</strong></div>':''}${c.p?'<div>'+deliveryLabel(c)+'<p>'+esc(c.p)+'</p></div>':''}
+ ${lobIds.has(c.id)?'<small>Each lob must be caught to activate. Token Link cannot collect a lob.</small>':''}
+ ${onlyFlight(c)?'<small>These bonuses need a source of lobs in the hive. Each extra bounce gives a missed throw one more chance to be caught.</small>':''}
+ ${c.id===487?'<small>The simulator models goo consumption and the lob. Extra bubble pollen and damage are unquantified.</small>':''}
+ ${c.provisional?'<small>Layout and bonuses from the in-game screenshot. HC'+c.id+' is a provisional ID.</small>':''}
+ ${c.id===441?'<small>At Bloom level '+h.sim.bloomLevel+', the estimated chance is '+pct(petalChance(h.sim.bloomLevel))+' per Bloom. Adjust Bloom level in Model settings.</small>':''}
  ${focusLabel(c)}<p class="note">${referenceEvents.has(c.id)?'Combat, seasonal, leaf or loot triggers are reference only. Supported stat bonuses still apply.':'Stat bonuses and supported farming effects run when enabled. Check the simulator for activation counts.'}</p>
  <div class="actions">${current?btn('locate:'+c.id,'Show in hive','btn primary'):near?btn('complete:'+c.id,'Preview fix','btn primary'):btn('auto:'+c.id,'Find best fit','btn primary')}${btn('placecombo:'+c.id,'Pick position','btn')}</div>`;
  show('combo',esc(c.n)+' '+tag('HC'+c.id),html)
@@ -4905,7 +5175,8 @@ function simPage(){
  <div class="between">${go('nav:Buffs','Edit buffs')}${go('stats','Full stats')}</div></div>
  ${balloonControl(controls)}${calibrationBox()}
  <div class="card pad stack"><h2>Model settings</h2>${autoControl()}<p class="note"><b>100% is normal.</b> Flower yield affects all pollen. Ability yield and hive throughput scale their own rates.</p><div class="grid">${j(ents(settings).filter(([k])=>!['collect','travel','visit','guide','farms','seed','ballRow','flight','starCatch','bubbleTouch'].includes(k)).map(controls))}</div>
- <p class="note">Set balloon share to −1 for automatic (${pct(s.share)} of all pollen captured this hour). ${natroOn(h)?'Micro-Converters follow the filtered bag reading, item count and cooldown.':'Micro-Converters empty full bags before returning.'} Other honey is added per farming minute. Bloom petals and planter sips only affect relevant active combos.</p>
+ <p class="note">Set balloon share to −1 for automatic (${pct(s.share)} of all pollen captured this hour). ${natroOn(h)?'Micro-Converters follow the filtered bag reading, item count and cooldown.':'Micro-Converters empty full bags before returning.'} Other honey is added per farming minute.</p>
+ <p class="note">Each Bloom combo rolls once per pop. Petal catches trigger separate effects. Set Blooms popped to −1 to estimate pops from petals at the selected level (${num(bloomRate(c))}/min). Petals in the Wind uses an estimated ${pct(petalChance(c.bloomLevel))} chance per Bloom, rising from 5% at level 1 to 75% at level 20 and above.</p>
  ${btn('resetSim','Reset model settings','btn subtle')}</div></aside></div></div>`
 }
 
@@ -4947,7 +5218,7 @@ function help(){
  <div class="mut-grid legend">${j(['',...keys(mutationColors)].map(k=>'<div class="mut-choice">'+levelBadge(k,h.level)+'<span>'+esc(k||'None')+'</span></div>'))}</div>
  <p>Hover over a matched combo to highlight it. In Combos, try One change or preview a specific pattern. Combo patterns use the test realm snapshot, and may differ in the live game. Switch off Include combo bonuses to model play without them.</p>
  <p>Ctrl+Z and Ctrl+Y undo and redo. Edits stay in this browser when local storage is available. Export a full code before moving this file or clearing your browser. BSS1 transfers hive slots only.</p></div>
- ${method()}<div class="separate stack"><h3>Data sources</h3><p>Snapshot from 18 December 2026. ${source('https://hive-combos.mixante.workers.dev/','Mixante’s Hive Combos')} provided layout facts, compatibility, beequip ranges and the BSS1 format. Bee Swarm Simulator Wiki reference tables include ${j(['bees','balloon','pollination','badges','star-amulet','sticker','nectar','buffs-debuffs','stats','fields','instant-conversion','tools','bags','mutation','passive-abilities','ability-tokens','jelly-beans','bloom','ornaments','items'].map(n=>source('https://beeswarmsimulatorwiki.com/wiki/'+n+'/index.html',n.replaceAll('-',' '))+' · '))} individual amulets and gear. Where tables disagree, check the in-game description.</p><p class="note">The bee images, face decals, field images and equipment thumbnails come from published game imagery on the wiki and Mixante, including Roblox CDN files. ${source('https://lucide.dev/','Lucide')} provides the interface icons. Fredoka and Nunito are embedded under the SIL Open Font License. This is a fan tool with no affiliation to Roblox or the game developer. It works offline. Links open external reference pages.</p></div>`,true)
+ ${method()}<div class="separate stack"><h3>Data sources</h3><p>The 19 December update adds the reported balance changes and two screenshot layouts to the 18 December catalog. IDs for the two new layouts are provisional. ${source('https://hive-combos.mixante.workers.dev/','Mixante’s Hive Combos')} provided layout facts, compatibility, beequip ranges and the BSS1 format. Bee Swarm Simulator Wiki reference tables include ${j(['bees','balloon','bloom','pollination','badges','star-amulet','sticker','nectar','buffs-debuffs','stats','fields','instant-conversion','tools','bags','mutation','passive-abilities','ability-tokens','jelly-beans','bloom','ornaments','items'].map(n=>source('https://beeswarmsimulatorwiki.com/wiki/'+n+'/index.html',n.replaceAll('-',' '))+' · '))} individual amulets and gear. Where tables disagree, check the in-game description.</p><p class="note">The bee images, face decals, field images and equipment thumbnails come from published game imagery on the wiki and Mixante, including Roblox CDN files. ${source('https://lucide.dev/','Lucide')} provides the interface icons. Fredoka and Nunito are embedded under the SIL Open Font License. This is a fan tool with no affiliation to Roblox or the game developer. It works offline. Links open external reference pages.</p></div>`,true)
 }
 function builds(){
  show('builds','My builds',`<div class="row"><input aria-label="Save name" maxlength="40" id="buildName" value="${attr(h.name)}">${btn('saveBuild',ic('save')+'Save copy','btn primary')}</div><p class="note">${localOK?'Use Save copy to keep a separate version. Main edits save automatically. Use Save alt to keep an alt draft.':'Browser storage is unavailable. Save a full code to keep your work.'}</p>
@@ -5124,7 +5395,8 @@ document.addEventListener('change',e=>{
    if(+t.step===1)v=Math.round(v);t.value=v
  }
  switch(k){
- case 'guidePick':guidePicker(v);break;
+ case 'comboKind':comboKind=v;$('#comboList').innerHTML=comboList();break;
+  case 'guidePick':guidePicker(v);break;
  case 'nEdit':changeSession(n,v);break;
  case 'comp':changeComp(n,v);break;
  case 'gather':case 'gatherEdit':case 'planEdit':patternChange(k,n,v);break;
@@ -5897,9 +6169,10 @@ function comboBadgeBox(){
 }
 function lobDetails(r){
  let a=r.lobs,rank=h.badge['Hive Combo']||0;
- return `<details><summary>Lobs · ${num(a.caught)} / ${num(a.spawned)} caught</summary><p>Direct pollen · ${fmt(a.pollen)}. Hive Combo badge · ${ranks[rank]} (+${rank*10}% Lob Pollen).</p>
- ${a.spawned?table(['Source','Thrown','Caught','Share'],ents(a.sources).map(([id,x])=>[esc(C.find(c=>c.id===+id).n),num(x.thrown),num(x.caught),pct(x.caught/x.thrown)])):''}
- <small>Inspire lobs grant a buff. Only direct pollen gains the badge bonus. Missed lobs expire without activating.</small></details>
+ return `<details><summary>Lobs · ${num(a.caught)} / ${num(a.spawned)} caught</summary><p>${num(a.bounces)} bounces · ${num(a.expired)} expired · ${num(a.spawned-a.caught-a.expired)} in flight at the end.</p><p>Direct pollen · ${fmt(a.pollen)}. Hive Combo badge · ${ranks[rank]} (+${rank*10}% Lob Pollen).</p>
+ ${a.spawned?table(['Source and ability','Thrown','Bounces','Caught','Share'],ents(a.sources).map(([id,x])=>[esc(C.find(c=>c.id===+id).n)+'<br><small>'+esc(keys(x.abilities).join(' · '))+'</small>',num(x.thrown),num(x.bounces),num(x.caught),pct(x.caught/x.thrown)])):''}
+ <small>Each throw can activate once, even after several bounces. Caught Inspire grants a buff. The badge boosts pollen collected directly by a caught ability.</small></details>
+ ${r.blooms.popped||r.blooms.petals?'<small>Bloom combo triggers · '+num(r.blooms.popped)+' pops · '+num(r.blooms.petals)+' petal catches</small>':''}
  ${r.aim.offered?'<details><summary>Target Practice · '+num(r.aim.hits)+' / '+num(r.aim.offered)+' hits</summary><small>'+num(r.aim.perfect)+' volleys hit every target. Adjust targeting in Farming setup.</small></details>':''}`
 }
 function routePreview(g,field,large=false,library=h.patterns){
@@ -6347,14 +6620,14 @@ function sessionMethod(){
 
 function focusChecklist(){
  if(!h.combo||!result.m.active.length)return '';
- let unused=result.m.active.map(({c})=>[c,comboIssue(h,c)]).filter(([,issue])=>issue);
+ let unused=result.m.active.map(({c})=>[c,comboIssue(h,c,h.slots,result.m)]).filter(([,issue])=>issue);
  return `<div class="well stack focusChecks">${row(title('Combo impact','Keep the same bees and slots. Switch off one bonus at a time.'),btn('impact','Test bonuses','btn sm'),'wrap')}
  ${unused.length?'<div class="wrap">'+j(unused.map(([c,t])=>tag(esc(c.n)+' · '+t,'gold')))+'</div><small>These shapes still use slots. The optimizer gives their bonuses no credit in this setup.</small>':''}
  </div>`
 }
 function focusLabel(c,slots=h.slots){
- let reason=comboIssue(h,c,slots);
- return reason?tag(esc(reason),'gold'):lobIds.has(c.id)?tag('Lob · catch required','violet'):''
+ let reason=comboIssue(h,c,slots,slots===h.slots&&found(c,result.m)?result.m:null);
+ return reason?tag(esc(reason),'gold'):''
 }
 function impactSetup(){
  show('impact','Isolate combo bonuses',`<p>Each pair uses the same seed, bees, gear, placement, active alts and movement. Removing an effect keeps its slots reserved so an overlapping combo cannot take its place.</p>
@@ -6920,9 +7193,11 @@ function diagnostics(){
  let r=result.report,byN=o=>ents(o).sort((a,b)=>b[1]-a[1]);
  let list=ents(r.tokens).sort((a,b)=>b[1][0]-a[1][0]),nt=i=>sum(list.map(([,v])=>v[i]));
  let combos=h.combo?result.m.active.map(({c})=>{
-  let t=referenceEvents.has(c.id)?'Reference':c.p?(r.combos[c.id]||0)+' events':'Stats';
+  let src=r.lobs.sources[c.id];
+  let t=referenceEvents.has(c.id)?'Reference':lobIds.has(c.id)?(src?.caught||0)+' / '+(src?.thrown||0)+' caught':c.p?(r.combos[c.id]||0)+' events':'Stats';
+  if(c.s.length&&c.p)t+=' · stats';
   if(uptimeCombos[c.id]&&!referenceEvents.has(c.id))t=(r.combos[c.id]?t+' · ':'')+pct((r.conditions[c.id]||0)/(r.fieldSeconds||1))+' uptime';
-  return [esc(c.n),'HC'+c.id,comboIssue(h,c)||t,esc(brief(c))]
+  return [esc(c.n),'HC'+c.id,comboIssue(h,c,h.slots,result.m)||t,esc(brief(c))]
  }):[];
  return `<section class="card pad stack"><div class="between wrap"><h2>Inside this hour</h2>${tag('Seed '+h.sim.seed,'blue')}</div>
  <div class="grid metricgrid">${j([['Spawned',nt(0)],['Picked up',nt(1)],['Expired',nt(2)],['Duplicates',nt(3)]].map(([l,n])=>`<div class="well"><small>${l}</small><h3>${num(n)}</h3></div>`))}</div>
@@ -6934,7 +7209,7 @@ function diagnostics(){
  <details><summary>Individual bees · ${r.bees.length} slots</summary>${table(['Slot & bee','Gathers','Attempts','Spawned','Picked','Rests','Pollen','Converted'],r.bees.map(b=>[(b.slot+1)+'. '+b.n,b.gathers,b.attempts,b.spawn,b.pick,b.rest,fmt(b.pollen),fmt(b.converted)]))}<small>Direct pollen excludes support buffs, the tool and other bees. Attempts count each eligible ability roll.</small>
  ${r.bees.length?'<div class="separate stack">'+lab('Inspect a bee',select('abilityBee',r.bees.map(b=>[b.slot,'Slot '+(b.slot+1)+' · '+(b.g?'Gifted ':'')+b.n+' Bee · Level '+b.l]),r.bees[0].slot))+'<div id="beeResults">'+abilityTable(r.bees[0])+'</div></div>':''}</details>
  <details><summary>Passive activations · ${keys(r.passives).length} types</summary>${table(['Effect','Triggers'],byN(r.passives).map(([k,n])=>[esc(k),num(n)]))}</details>
- <details><summary>Combo effects · ${combos.length} active</summary>${table(['Combo','ID','Activity','Effect'],combos)}<p class="note">Stat bonuses apply throughout the hour. Uptime shows how much farming time the required buff was active. Events count triggered effects. Reference effects are listed in Model and limitations.</p>${go('optimizer','Optimize hourly honey')}</details>
+ <details><summary>Combo effects · ${combos.length} active</summary>${table(['Combo','ID','Activity','Effect'],combos)}<p class="note">Stat bonuses apply throughout the hour. Uptime shows how much farming time the required buff was active. Lob counts show catches out of throws. Bounces give another chance to catch the same lob. Events count other triggers. Reference effects are listed in Model and limitations.</p>${go('optimizer','Optimize hourly honey')}</details>
  <details><summary>Buff uptime in the field</summary>${table(['Buff or Star','Uptime','Average stacks'],byN(r.uptime).map(([k,v])=>[esc(k),pct(v),result.start.auto[k]?num(result.start.auto[k]):'—']))}<small>Includes simulated stacks while farming. Manually entered averages appear in Buffs.</small></details>
  <details><summary>Pollen, storage and field</summary>${table(['Pollen source','Collected'],byN(r.pollen).map(([k,v])=>[esc(k),fmt(v)]))}
  <div class="wrap">${tag('Balloons captured '+pct(result.start.share),'blue')}${tag('Mean flower tier '+num(r.tier),'good')}${tag('Overfill '+fmt(r.overflow))}${tag('Final Bubble Bloat '+num(r.bloat)+'m')}${tag('Balloon Blessing ×'+r.blessing)}</div></details>
@@ -7085,9 +7360,9 @@ function method(){
  ${routeMethod()}${sessionMethod()}
  <p>AHK imports read supported movement commands, expressions, loops and stops. Only numeric routes are saved. Imported routes approximate camera alignment, turn delays and wall drift. Open paths use a straight return segment. Held-key sleeps follow their original time using an estimated base speed for distance.</p>
  <p>The <a href="https://beeswarmsimulatorwiki.com/wiki/tide-popper/index.html" target="_blank" rel="noopener noreferrer">Tide Popper</a> can swing more than once per simulation step. The model estimates up to one balloon hit per wave using overlapping 7×7 balloon and 7×7 or 9×9 wave footprints. Adjust this in Farming setup. Honey drops from waves use Token pickup and bypass Token Link.</p>
- <h3>Airborne abilities and targeting</h3><p><a href="https://bssmeta.org/guides/hive-combos" target="_blank" rel="noopener noreferrer">Lobs</a> have to be caught. Their one-second window, eight-tile scatter and 0.9-tile pickup radius are estimates. Standard movement assumes 10% catches. Link, frogs and tornadoes cannot collect them. Lob Pollen applies to direct pollen, while a caught Inspire grants its usual temporary buff. Combo chains stop at three generations. Target Practice checks the path over 2.5 seconds, or estimates area covered using movement speed. Select Direct hit chance to set target success manually. The third target alone can grant a gifted mark.</p>
+ <h3>Airborne abilities and targeting</h3><p><a href="https://bssmeta.org/guides/hive-combos" target="_blank" rel="noopener noreferrer">Lobs</a> have to be caught. Their one-second window, eight-tile scatter and 0.9-tile pickup radius are estimates. Standard movement starts at 10% per flight and adjusts for size and speed. All extra bounces stack. A missed flight uses one bounce, and a catch ends the lob. Link, frogs and tornadoes cannot collect them. Lob Pollen applies to direct pollen, while a caught Inspire grants its usual temporary buff. Combo chains stop at three generations. Target Practice checks the path over 2.5 seconds, or estimates area covered using movement speed. Select Direct hit chance to set target success manually. The third target alone can grant a gifted mark.</p>
  <h3>Where estimates remain</h3><p>Regrowth, path timing, overlapping areas, pollination spread, lobs, mark coverage, stinger use, balloon capacity, decay, blessing level, tool patterns, cooldown interactions, gifting, goo yield and some ability strengths use approximations. No server timing or live macro activity is read. Higher masks and belts assume their prerequisite passives are owned.</p>
- <p>Combat uses short encounter windows. Damage, enemies, rare loot, leaves, holiday rewards, planter growth and cloud travel outside the three blue fields are outside this farming model. HC301, 330, 334, 440, 464, 467 and 493 have reference-only triggers. Some passive and secondary effects are simplified or omitted. Planter sips, bloom petals, consumable use and mob kills are opt-in rates. Add missing income with Other honey or custom stats. Unlock progression and beequip case size are advisory.</p>
+ <p>Combat uses short encounter windows. Damage, enemies, rare loot, leaves, holiday rewards, planter growth and cloud travel outside the three blue fields are outside this farming model. HC330, 334, 440, 464, 467 and 493 have reference-only triggers. Some passive and secondary effects are simplified or omitted. Planter sips, Bloom pops, petal catches, consumable use and mob kills use optional rates. With automatic pops, HiveLab divides collected petals by the usual petal count at the chosen level. The chance curve for Petals in the Wind is a linear estimate from level 1 to 20. Add missing income with Other honey or custom stats. Unlock progression and beequip case size are advisory.</p>
  <p>The combo optimizer moves only existing bees. When balloon testing is enabled, it also checks slot swaps that reduce flight time for high-output converters. It samples legal layouts, ranks promising sets with full simulations and compares finalists across matched seeds. A higher estimate is not a guarantee. Test close results with more seeds or a measured farming session.</p></div>`
 }
 render();
